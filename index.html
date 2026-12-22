@@ -9,9 +9,9 @@
 <meta property="og:description" content="Unseen, made visible.">
 <meta property="og:url" content="https://uable.co.kr/">
 <meta property="og:image" content="https://uable.co.kr/img/og.jpg">
+<link rel="icon" type="image/png" href="img/icon.png">
 <link rel="canonical" href="https://uable.co.kr/">
 <meta name="google-site-verification" content="ZCH8fsrJ7tFRjaU10ACWwONt1JWELsc3751Pmsv8V-c">
-<link rel="icon" type="image/png" href="img/icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Noto+Sans+KR:wght@300;400&display=swap">
 <style>
@@ -97,6 +97,7 @@ body.grab{cursor:grab}body.hold{cursor:grabbing;user-select:none;-webkit-user-se
   <section class="lay work"><div><h2>GlowUS</h2><p>회사를 이루는 것: 역할, 기억, 판단</p><a href="https://glowus.app">glowus.app</a></div></section>
   <section class="lay work"><div><h2>Archiple</h2><p>공간을 이루는 것: 벽, 치수, 가구</p><a href="https://archiplev2.vercel.app">Archiple Studio</a></div></section>
   <section class="lay work"><div><h2>Befun</h2><p>가구를 이루는 것: 칸, 크기, 색</p><a href="https://www.befun.co.kr">befun.co.kr</a></div></section>
+  <section class="lay work"><div><h2>MMMCRAFT</h2><p>제작을 이루는 것: 도면, 판재, 재단</p><a href="https://www.mmmcraft.com">mmmcraft.com</a></div></section>
   <section class="lay work"><div><h2>CastON</h2><p>사람을 이루는 것: 얼굴, 시선, 움직임</p></div></section>
   <section class="lay work"><div><h2>3D Configurator</h2><p>제품을 이루는 것: 모듈, 규칙, 가격</p><a href="https://inshow-sofa.vercel.app">Inshow Sofa</a></div></section>
 </div>
@@ -123,8 +124,8 @@ body.grab{cursor:grab}body.hold{cursor:grabbing;user-select:none;-webkit-user-se
 <script>
 {
 const $=s=>document.querySelector(s), clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), ease=v=>{v=clamp(v);return v*v*(3-2*v)}, mix=(a,b,t)=>a+(b-a)*t;
-const works=[...document.querySelectorAll('.work')], N=works.length, main=['glowus','archiple','befun','caston','sofa'];
-const wall=['w-villa','befun2','w-living','w-tw','w-eye','w-master','map','archiple3','sofa','glowus','caston2','befun','archiple','glowus2','befun3','archiple2','caston'];
+const works=[...document.querySelectorAll('.work')], N=works.length, main=['glowus','archiple','befun','mmm','caston','sofa'];
+const wall=['w-villa','befun2','w-living','w-tw','w-eye','w-master','map','archiple3','sofa','glowus','caston2','befun','archiple','glowus2','mmm','befun3','archiple2','caston'];
 // 큐브 다음에는 은하를 거쳐 눈으로 돌아오고, 그 동공 안으로 들어가면 포트폴리오 공간이다. 아래 2막 설명은 옛 구조
 // 1막 정체성: 눈 → 은하 → 제타 → 블랙홀 → 사람·공간·제품 → U:ABLE. 2막 포트폴리오: 공간 진입 → 이력 → 서비스. 끝은 다시 눈
 const HS=6.8, SP=1.35, SQ=0, SX=2.6, WD=12.2, OUT=1, CU=2.6, HN=8, STEP=1.6,
@@ -318,7 +319,7 @@ try{
     g.add(l,p,q);hall.add(g);return{g,l,z,p,q}});
   // 아키플 화면은 실제 작동 영상으로 바꾼다. 재생이 안 되면 사진이 그대로 남는다
   const VT={}, clip=src=>VT[src]||(()=>{const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.preload='none';v.src=src;const m=new THREE.VideoTexture(v);m.minFilter=m.magFilter=THREE.LinearFilter;return VT[src]={v,m,on:false}})();
-  const demo={archiple:'vid/archiple.mp4',befun:'vid/befun.mp4',caston:'vid/caston.mp4',sofa:'vid/sofa.mp4'};
+  const demo={archiple:'vid/archiple.mp4',befun:'vid/befun.mp4',mmm:'vid/mmm.mp4',caston:'vid/caston.mp4',sofa:'vid/sofa.mp4'};
   main.forEach((k,i)=>{if(!demo[k])return;const c=clip(demo[k]);c.v.addEventListener('playing',()=>{for(const m of[big[i].p,big[i].q]){m.material.map=c.m;m.material.needsUpdate=true}dirty=true},{once:true})});
   // 지금 보이는 영상만 재생한다
   const playing=t=>{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;for(const s in VT){const i=main.findIndex(k=>demo[k]===s),hall=i>=0&&Math.abs(t-STOP(i))<1.9,room=VT[s].room&&t>END-.3&&t<W0+9.6,v=VT[s].v;if((hall||room)&&!calm){if(v.paused)v.play().catch(()=>{});dirty=true}else if(!v.paused)v.pause()}};
