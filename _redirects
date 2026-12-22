@@ -1,0 +1,9 @@
+# 예전 홈페이지의 하위 페이지는 기존 주소로 이어 준다
+/portfolio https://uable.vercel.app/portfolio 302
+/portfolio/* https://uable.vercel.app/portfolio/:splat 302
+/webgl https://uable.vercel.app/webgl 302
+/webgl/* https://uable.vercel.app/webgl/:splat 302
+/webgl-gallery/* https://uable.vercel.app/webgl-gallery/:splat 302
+/3dconfigurator https://uable.vercel.app/3dconfigurator 302
+/contact https://uable.vercel.app/contact 302
+/privacy https://uable.vercel.app/privacy 302
