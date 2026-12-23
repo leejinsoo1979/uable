@@ -381,7 +381,7 @@ try{
     vec3 edge(vec2 p,float r){vec2 c=clamp(p,-HS*.94,HS*.94)/HS;vec3 a=vec3(0.);for(int i=0;i<5;i++){float k=float(i)-2.;vec2 o=abs(p.x)/HS.x>abs(p.y)/HS.y?vec2(-abs(k)*.05*sign(p.x),k*r):vec2(k*r,-abs(k)*.05*sign(p.y));a+=texture2D(t,clamp(c+o,-.97,.97)*.5+.5).rgb;}return a*.2;}
     float per(vec2 p){float a=atan(p.y/HS.y,p.x/HS.x);return a/6.28319+.5;}`;
   const mkHalo=u=>new THREE.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,vertexShader:'varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:EDGE+`varying vec2 p;uniform float on,lv,fl;void main(){vec2 d=max(abs(p)-HS,0.);float r=length(d);if(r<.001)discard;vec3 c=edge(p,.16);float l=dot(c,vec3(.33));c=mix(vec3(l),c,1.5);vec2 e=smoothstep(vec2(0.),vec2(1.2),HS*vec2(2.1,2.5)-abs(p));float f=exp(-r*1.5)*.62+exp(-r*7.)*.55;gl_FragColor=vec4((c+vec3(.05,.07,.10))*f*e.x*e.y*lv*(on+fl*1.4),1.);}`});
+    fragmentShader:EDGE+`varying vec2 p;uniform float on,lv,fl;void main(){vec2 d=max(abs(p)-HS,0.);float r=length(d);if(r<.001)discard;vec3 c=edge(p,.16);float l=dot(c,vec3(.33));c=mix(vec3(l),c,1.5);vec2 e=smoothstep(vec2(0.),vec2(1.15,1.9),vec2(4.9,4.4)-abs(p));float f=exp(-r*1.5)*.62+exp(-r*7.)*.55;gl_FragColor=vec4((c+vec3(.05,.07,.10))*f*e.x*e.y*lv*(on+fl*1.4),1.);}`});
   const mkBez=(u,dim)=>new THREE.ShaderMaterial({uniforms:u,transparent:true,side:THREE.DoubleSide,vertexShader:'varying vec3 p,n,e;void main(){p=position;n=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);e=cameraPosition-w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
     fragmentShader:EDGE+`varying vec3 p,n,e;uniform float on,lv,run,fl,tm,sp;
     void main(){vec3 N=normalize(n),V=normalize(e),r=reflect(-V,N);vec2 a=abs(p.xy)-HS;float inr=1.-smoothstep(.012,.05,max(a.x,a.y));
@@ -390,7 +390,7 @@ try{
       float fr=pow(1.-max(0.,dot(N,V)),4.);vec3 c=vec3(.020,.022,.026)+vec3(.30,.32,.35)*sb*(.86+.14*br)+vec3(.30,.36,.44)*fr*.5;
       vec3 g=edge(p.xy,.05);c+=g*(inr*1.05+.10+max(0.,N.z)*.05)*on;
       // 안쪽 모서리를 도는 가는 빛
-      float q=per(p.xy),h=fract(q-tm*.05),tr=pow(1.-h,26.)+pow(1.-fract(h+.5),26.);float ln=smoothstep(.030,.018,abs(max(a.x,a.y)-.036))*step(.02,p.z);
+      float q=per(p.xy),h=fract(q-tm*.05),h2=fract(h+.5),tr=pow(1.-h,22.)*smoothstep(0.,.022,h)*1.5+pow(1.-h2,22.)*smoothstep(0.,.022,h2)*1.5;float ln=smoothstep(.030,.018,abs(max(a.x,a.y)-.036))*step(.02,p.z);
       c+=vec3(.70,.86,1.)*ln*(.16+.85*tr+3.0*fl);c+=vec3(.55,.75,1.)*fl*.35;
       float f=smoothstep(.15,.9,length(e));gl_FragColor=vec4(c*lv*${dim.toFixed(2)},f*lv);}`});
   // 틀 뒤로 이어지는 빛의 문: 지나갈 때만 차례로 켜진다
