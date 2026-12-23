@@ -31,8 +31,8 @@ body.grab{cursor:grab}body.hold{cursor:grabbing;user-select:none;-webkit-user-se
 .top nav{display:flex;gap:28px;font-size:15px;letter-spacing:.06em}
 .top nav a{text-decoration:none;line-height:44px}
 .top nav a:hover{text-decoration:underline}
-.logo{position:relative;width:78px;height:79px;flex:none}
-.logo img{position:absolute;inset:0;width:100%;transition:opacity .4s}
+.logo{position:relative;width:190px;height:44px;flex:none;display:flex;align-items:center}
+.logo picture{display:block;width:100%;line-height:0}.logo img{width:100%;height:auto}
 .lay{position:fixed;z-index:2;inset:0;pointer-events:none;opacity:0}
 .lay a{pointer-events:auto}
 .able{list-style:none;margin:1.6em 0 2.2em;padding:0;display:grid;gap:14px}.able li{font-size:clamp(20px,2vw,28px);line-height:1.35}.able b{font-weight:300;font-size:1.7em;line-height:1}.able span{display:block;font-size:17px;color:#c3cbd6}
@@ -64,7 +64,7 @@ body.grab{cursor:grab}body.hold{cursor:grabbing;user-select:none;-webkit-user-se
 .hist h2,.idn h2{margin:0;font-weight:300;font-size:clamp(40px,6vw,92px);line-height:1.05;letter-spacing:-.01em}
 .hist p,.idn p{margin:18px 0 0;font-size:clamp(17px,1.4vw,21px);line-height:1.7}
 @media(max-aspect-ratio:5/4){.hist,.idn{align-items:flex-end;padding-bottom:84px}.hist div,.idn div{max-width:560px}}
-#snd{position:fixed;z-index:3;right:5%;top:122px;padding:0;border:0;background:none;color:#c3cbd6;font:inherit;font-size:14px;line-height:44px;letter-spacing:.05em;cursor:pointer}
+#snd{position:fixed;z-index:3;right:calc(5% + 218px);top:30px;padding:0;border:0;background:none;color:#c3cbd6;font:inherit;font-size:14px;line-height:44px;letter-spacing:.05em;cursor:pointer}
 #snd:hover{color:#fff}
 #read{position:fixed;z-index:2;right:5%;bottom:60px;margin:0;text-align:right;font-size:15px;line-height:1.6;letter-spacing:.04em;color:#c3cbd6;font-variant-numeric:tabular-nums;pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -77,13 +77,13 @@ body.grab{cursor:grab}body.hold{cursor:grabbing;user-select:none;-webkit-user-se
 #idx button{all:unset;cursor:pointer;font-size:14px;line-height:30px;letter-spacing:.05em;opacity:.8}
 #idx button[aria-current=true]{opacity:1;text-decoration:underline;text-underline-offset:6px}
 #idx button:focus-visible{outline:2px solid #fff}
-@media(max-width:700px){.top nav{gap:14px;font-size:14px}#snd{top:100px}.logo{width:62px;height:63px}#idx{display:none}.work{padding-bottom:64px}#read{right:auto;left:5%;bottom:44px;text-align:left}}
+@media(max-width:700px){.top nav{gap:14px;font-size:14px}#snd{top:78px;right:5%}.logo{width:36px;height:44px}#idx{display:none}.work{padding-bottom:64px}#read{right:auto;left:5%;bottom:44px;text-align:left}}
 @media(min-aspect-ratio:5/4){.work{padding-bottom:max(26px,3.6vh);background:linear-gradient(transparent 66%,#050605e8 84%)}.work h2{font-size:clamp(38px,min(5vw,9vh),84px)}.work p{margin-top:6px}.work a{margin-top:2px}#idx{bottom:max(26px,3.6vh)}#idx button{line-height:min(30px,3.5vh)}}
 </style>
 <canvas id="gl" aria-hidden="true"></canvas>
 <header class="top">
   <nav><a href="#story">Story</a><a href="#work">Work</a><a href="portfolio.html" target="_blank" id="pfl">Portfolio</a><a href="#company">Company</a><a href="#contact">Contact</a></nav>
-  <a class="logo" href="#top" aria-label="U:ABLE 처음으로"><img src="img/logo-w.png" alt="U:ABLE"></a>
+  <a class="logo" href="#top" aria-label="U:ABLE 처음으로"><picture><source media="(max-width:700px)" srcset="img/uable-cube-w.svg"><img src="img/uable-w.svg" alt="U:ABLE"></picture></a>
 </header>
 <button id="snd" type="button" aria-pressed="false">Sound off</button>
 <main>
@@ -373,15 +373,58 @@ try{
   // 가운데 큰 화면: 다가가면 문처럼 열린다
   const gc=document.createElement('canvas');gc.width=gc.height=128;const gx=gc.getContext('2d'),gr=gx.createRadialGradient(64,64,8,64,64,64);gr.addColorStop(0,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');gx.fillStyle=gr;gx.fillRect(0,0,128,128);
   const glow=new THREE.CanvasTexture(gc), W=7.4, HH=4.02;
+  // 틀: 두께와 모서리 깎임이 있는 금속. 화면의 빛이 안쪽 면과 뒤쪽 공기에 번진다
+  const rr2=(P,w,h,r)=>{const x=-w/2,y=-h/2;P.moveTo(x+r,y);P.lineTo(x+w-r,y);P.quadraticCurveTo(x+w,y,x+w,y+r);P.lineTo(x+w,y+h-r);P.quadraticCurveTo(x+w,y+h,x+w-r,y+h);P.lineTo(x+r,y+h);P.quadraticCurveTo(x,y+h,x,y+h-r);P.lineTo(x,y+r);P.quadraticCurveTo(x,y,x+r,y);return P};
+  const frameG=(o,i,d,b)=>{const S=rr2(new THREE.Shape(),W+o*2,HH+o*2,.07);S.holes.push(rr2(new THREE.Path(),W+i*2,HH+i*2,.02));return new THREE.ExtrudeGeometry(S,{depth:d,bevelEnabled:b>0,bevelThickness:b,bevelSize:b,bevelSegments:3,curveSegments:6})};
+  const bezG=frameG(.085,.026,.30,.022);bezG.translate(0,0,-.24);const ringG2=frameG(.16,.142,.02,0),haloG=new THREE.PlaneGeometry(W*2.1,HH*2.5);
+  const EDGE=`uniform sampler2D t;const vec2 HS=vec2(${(W/2).toFixed(3)},${(HH/2).toFixed(3)});
+    vec3 edge(vec2 p,float r){vec2 c=clamp(p,-HS*.94,HS*.94)/HS;vec3 a=vec3(0.);for(int i=0;i<5;i++){float k=float(i)-2.;vec2 o=abs(p.x)/HS.x>abs(p.y)/HS.y?vec2(-abs(k)*.05*sign(p.x),k*r):vec2(k*r,-abs(k)*.05*sign(p.y));a+=texture2D(t,clamp(c+o,-.97,.97)*.5+.5).rgb;}return a*.2;}
+    float per(vec2 p){float a=atan(p.y/HS.y,p.x/HS.x);return a/6.28319+.5;}`;
+  const mkHalo=u=>new THREE.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,vertexShader:'varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:EDGE+`varying vec2 p;uniform float on,lv,fl;void main(){vec2 d=max(abs(p)-HS,0.);float r=length(d);if(r<.001)discard;vec3 c=edge(p,.16);float l=dot(c,vec3(.33));c=mix(vec3(l),c,1.5);vec2 e=smoothstep(vec2(0.),vec2(1.2),HS*vec2(2.1,2.5)-abs(p));float f=exp(-r*1.5)*.62+exp(-r*7.)*.55;gl_FragColor=vec4((c+vec3(.05,.07,.10))*f*e.x*e.y*lv*(on+fl*1.4),1.);}`});
+  const mkBez=(u,dim)=>new THREE.ShaderMaterial({uniforms:u,transparent:true,side:THREE.DoubleSide,vertexShader:'varying vec3 p,n,e;void main(){p=position;n=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);e=cameraPosition-w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+    fragmentShader:EDGE+`varying vec3 p,n,e;uniform float on,lv,run,fl,tm,sp;
+    void main(){vec3 N=normalize(n),V=normalize(e),r=reflect(-V,N);vec2 a=abs(p.xy)-HS;float inr=1.-smoothstep(.012,.05,max(a.x,a.y));
+      // 금속: 위쪽 긴 조명과 옆 조명이 비친다. 결을 따라 가늘게 흔들린다
+      float br=.5+.5*sin((abs(p.x)/HS.x>abs(p.y)/HS.y?p.x:p.y)*900.);float sb=smoothstep(.25,.95,r.y)*.9+pow(max(0.,dot(r,normalize(vec3(-.7,.35,.55)))),10.)*1.5+pow(max(0.,dot(r,normalize(vec3(.8,.1,.5)))),14.)*.9;
+      float fr=pow(1.-max(0.,dot(N,V)),4.);vec3 c=vec3(.020,.022,.026)+vec3(.30,.32,.35)*sb*(.86+.14*br)+vec3(.30,.36,.44)*fr*.5;
+      vec3 g=edge(p.xy,.05);c+=g*(inr*1.05+.10+max(0.,N.z)*.05)*on;
+      // 안쪽 모서리를 도는 가는 빛
+      float q=per(p.xy),h=fract(q-tm*.05),tr=pow(1.-h,26.)+pow(1.-fract(h+.5),26.);float ln=smoothstep(.030,.018,abs(max(a.x,a.y)-.036))*step(.02,p.z);
+      c+=vec3(.70,.86,1.)*ln*(.16+.85*tr+3.0*fl);c+=vec3(.55,.75,1.)*fl*.35;
+      float f=smoothstep(.15,.9,length(e));gl_FragColor=vec4(c*lv*${dim.toFixed(2)},f*lv);}`});
+  // 틀 뒤로 이어지는 빛의 문: 지나갈 때만 차례로 켜진다
+  const mkRing=(u,r)=>new THREE.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,vertexShader:'varying vec3 p,e;void main(){p=position;vec4 w=modelMatrix*vec4(position,1.);e=cameraPosition-w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+    fragmentShader:EDGE+`varying vec3 p,e;uniform float lv,run,tm;void main(){float k=run*7.5-${r.toFixed(1)},o=smoothstep(0.,1.2,k)*(1.-smoothstep(2.6,5.2,k));vec3 g=edge(p.xy,.12);float q=per(p.xy),tr=pow(1.-fract(q-tm*.12-${(r*.13).toFixed(2)}),7.);gl_FragColor=vec4((vec3(.45,.62,.85)*(.30+1.3*tr)+g*.9)*o*lv*smoothstep(.3,1.6,length(e))*${(1-.1*r).toFixed(2)},1.);}`});
   const big=main.map((k,i)=>{const g=new THREE.Group(),z=-10-i*GAP;g.position.set(-W/2,.35,z);
     const p=new THREE.Mesh(new THREE.PlaneGeometry(W,HH),new THREE.MeshBasicMaterial({map:tex[k],fog:false,side:THREE.DoubleSide}));p.position.x=W/2;
-    const l=new THREE.Mesh(new THREE.PlaneGeometry(W*1.7,HH*2.1),new THREE.MeshBasicMaterial({map:glow,transparent:true,depthWrite:false,fog:false}));l.position.set(W/2,0,-.06);
     const q=p.clone();q.material=new THREE.MeshBasicMaterial({map:tex[k],color:0x777777,side:THREE.DoubleSide});q.scale.y=-1;q.position.y=-10.7;
-    g.add(l,p,q);hall.add(g);return{g,l,z,p,q}});
+    const u={t:{value:tex[k]},on:{value:1},lv:{value:0},run:{value:0},fl:{value:0},tm:{value:0},sp:{value:0}};
+    const l=new THREE.Mesh(haloG,mkHalo(u));l.position.set(W/2,0,-.42);
+    const f=new THREE.Group();f.position.x=W/2;const bz=new THREE.Mesh(bezG,mkBez(u,1));f.add(bz);
+    const rg=[...Array(6)].map((_,r)=>{const m=new THREE.Mesh(ringG2,mkRing(u,r));m.position.z=-.7-r*1.35;m.scale.set(1+.012*r,1+.02*r,1);f.add(m);return m});
+    const f2=new THREE.Group();f2.position.set(W/2,-10.7,0);f2.scale.y=-1;f2.add(new THREE.Mesh(bezG,mkBez(u,.32)));
+    g.add(l,p,q,f,f2);hall.add(g);return{g,l,z,p,q,f,f2,u,rg}});
   // 아키플 화면은 실제 작동 영상으로 바꾼다. 재생이 안 되면 사진이 그대로 남는다
   const VT={}, clip=src=>VT[src]||(()=>{const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.preload='none';v.src=src;const m=new THREE.VideoTexture(v);m.minFilter=m.magFilter=THREE.LinearFilter;return VT[src]={v,m,on:false}})();
   const demo={archiple:'vid/archiple.mp4',glowus:'vid/glowus.mp4',befun:'vid/befun.mp4',mmm:'vid/mmm.mp4',caston:'vid/caston.mp4',sofa:'vid/sofa.mp4'};
-  main.forEach((k,i)=>{if(!demo[k])return;const c=clip(demo[k]);c.v.addEventListener('playing',()=>{for(const m of[big[i].p,big[i].q]){m.material.map=c.m;m.material.needsUpdate=true}dirty=true},{once:true})});
+  main.forEach((k,i)=>{if(!demo[k])return;const c=clip(demo[k]);c.v.addEventListener('playing',()=>{for(const m of[big[i].p,big[i].q]){m.material.map=c.m;m.material.needsUpdate=true}big[i].u.t.value=c.m;dirty=true},{once:true})});
+  // 화면 조각: 화면이 풀려 옆을 스치고, 앞질러 날아가 다음 화면으로 조립된다
+  const mob0=innerWidth<700,CX=mob0?64:128,CY=mob0?35:70,CN=CX*CY,cu2={a:{value:null},b:{value:null},c:{value:0},za:{value:0},zb:{value:0},cz:{value:0},lv:{value:0},mir:{value:1},v:{value:0},tm:{value:0}};
+  const cg=new THREE.InstancedBufferGeometry();{const p=new THREE.PlaneGeometry(1,1);cg.index=p.index;cg.setAttribute('position',p.attributes.position);const ce=new Float32Array(CN*2),rd=new Float32Array(CN*4);for(let i=0;i<CN;i++){ce[i*2]=(i%CX+.5)/CX;ce[i*2+1]=((i/CX|0)+.5)/CY;for(let k=0;k<4;k++)rd[i*4+k]=Math.random()}cg.setAttribute('ce',new THREE.InstancedBufferAttribute(ce,2));cg.setAttribute('rd',new THREE.InstancedBufferAttribute(rd,4));cg.instanceCount=CN}
+  const shard=[1,-1].map(mir=>{const m=new THREE.Mesh(cg,new THREE.ShaderMaterial({uniforms:Object.assign({},cu2,{mir:{value:mir}}),transparent:true,side:THREE.DoubleSide,
+    vertexShader:`attribute vec2 ce;attribute vec4 rd;uniform float c,za,zb,cz,mir,v,tm;varying vec2 u;varying float m,dd,s2,gl;varying vec2 q;
+      void main(){q=position.xy;vec2 WH=vec2(${W.toFixed(3)},${HH.toFixed(3)}),A=(ce-.5)*WH;float r=length((ce-.5)*2.)/1.415;u=ce+position.xy/vec2(${CX}.,${CY}.);
+        float t0=.015+.20*r+.07*rd.x,s1=smoothstep(t0,t0+.15,c),t1=.60+.22*(1.-r)+.06*rd.y;s2=smoothstep(t1,t1+.12,c);m=s1*(1.-s2);
+        // 날아가는 길: 보는 사람을 감싸는 통로. 처음엔 느리다가 앞질러 간다
+        float an=atan(A.y,A.x*.62)+(rd.z-.5)*1.1+c*(1.2+rd.w)*1.4,R=mix(1.35,3.9,sqrt(rd.x))*(.9+.25*sin(c*9.+rd.y*20.));vec2 F=vec2(cos(an)*R*1.12,clamp(sin(an)*R*.92,-4.6,4.3));
+        float zf=mix(za+2.2*rd.w*smoothstep(0.,.2,c),zb+.6*rd.w,smoothstep(.16+.20*rd.y,.62+.22*rd.z,c));
+        vec3 P=mix(vec3(A,za),vec3(F,zf),s1);P=mix(P,vec3(A,zb),s2);P.y+=.35;
+        vec2 sz=WH/vec2(${CX}.,${CY}.);vec3 dk=vec3(position.xy*sz,0.);float a2=an+1.5708;vec3 T=vec3(cos(a2),sin(a2),0.)*position.x*(.018+.055*rd.w*rd.w)+vec3(cos(an)*.02,sin(an)*.02,1.)*position.y*(.08+1.15*v*(.25+rd.z*rd.z));
+        P+=mix(dk,T,smoothstep(0.,.55,m));P.y=mir>0.?P.y:-10.-P.y;
+        vec4 w=viewMatrix*vec4(P,1.);dd=-w.z;gl=rd.w;gl_Position=projectionMatrix*w;}`,
+    fragmentShader:`uniform sampler2D a,b;uniform float c,lv,mir,v;varying vec2 u,q;varying float m,dd,s2,gl;void main(){if(dd<.25)discard;vec3 k=mix(texture2D(a,u).rgb,texture2D(b,u).rgb,smoothstep(.34,.62,c+gl*.1));
+      float e=max(abs(q.x),abs(q.y));float lu=dot(k,vec3(.3,.59,.11));vec3 fk=mix(vec3(lu),k,1.45)*(1.-.62*smoothstep(.35,1.,lu))+vec3(.012,.018,.030);fk+=(k*.5+vec3(.05,.08,.13))*smoothstep(.36,.5,abs(q.y))*.8;fk+=vec3(.62,.80,1.)*step(.95,gl)*.85;fk*=mix(1.,.45,smoothstep(3.,16.,dd))*smoothstep(.5,3.2,dd);k=mix(k,fk,smoothstep(0.,.5,m));float l=smoothstep(.25,1.4,dd);gl_FragColor=vec4(k*lv*(mir>0.?1.:.42),l*mix(1.,.94,m));}`}));m.frustumCulled=false;m.visible=false;m.renderOrder=2;hall.add(m);return m});
   // 지금 보이는 영상만 재생한다
   const playing=t=>{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;for(const s in VT){const i=main.findIndex(k=>demo[k]===s),hall=i>=0&&Math.abs(t-STOP(i))<1.9,room=VT[s].room&&t>END-.3&&t<W0+9.6,v=VT[s].v;if((hall||room)&&!calm){if(v.paused)v.play().catch(()=>{});dirty=true}else if(!v.paused)v.pause()}};
 
@@ -556,7 +599,14 @@ try{
     const zo=ease((t-2.1)/.5)*(1-ease((t-4.3)/.3));axis.material.opacity=zo*.55;axis.visible=zo>0;near=-1;let best=9;
     rings.forEach((r,i)=>{const d=cam.position.z-r.position.z;r.visible=zo>.01&&d>.2;r.material.opacity=zo*ease(1.25-d/26);const e=Math.abs(d-6);if(zo>.5&&e<best){best=e;near=i}r.scale.setScalar(1+1.1*Math.exp(-d*d/40));r.material.opacity*=ease((d-1)/5)});
     const lv=ease((q-.95)/1)*(1-ease((t-END+.4)/.4))*(back?0:1-ease(x/.2));hall.visible=lv>0;lit.forEach(([m,c])=>m.color.copy(c).multiplyScalar(lv));if(t>STOP(N-1))big[N-1].p.material.color.setScalar(1);
-    big.forEach((b,i)=>{const d=z-b.z,u=ease((D*.93-d)/(D*.5));b.g.rotation.y=i<N-1?u*1.62:0;b.l.material.opacity=(1-u)*lv;b.g.visible=d>-3&&(z>900?i===0:d<GAP*2.6)});
+let fly=0;{const now=performance.now()/1e3,k=(stop(0)-z)/GAP,si=Math.max(0,Math.min(N-2,Math.floor(k+1e-4))),c=clamp(k-si),run=lv>0&&z<900&&c>.0015&&c<.9985;
+      fly=run?Math.sin(Math.PI*clamp((c-.05)/.9)):0;shard.forEach(m=>m.visible=run&&(m===shard[0]||c<.3||c>.7));
+      if(run){cu2.a.value=big[si].u.t.value;cu2.b.value=big[si+1].u.t.value;cu2.c.value=c;cu2.za.value=big[si].z;cu2.zb.value=big[si+1].z;cu2.cz.value=z;cu2.lv.value=lv;cu2.v.value=fly;cu2.tm.value=now}
+      big.forEach((b,i)=>{const d=z-b.z,cr=D/GAP,out=i===si&&run?c:i<si||(i===si&&c>=.9985)?1:0,inn=i===si+1&&run?ease((c-.62)/.33):i>si&&run?0:1,solid=!(run&&(i===si||i===si+1))&&!(i<si);
+        b.p.visible=b.q.visible=solid&&(i<=si+1||z>900);b.u.on.value=i===si?1-ease(out/.32):i===si+1?(run?inn:1):i>si+1?.0:0;b.u.lv.value=lv*(i===N-1?1-ease((t-END+.42)/.36):1);b.u.tm.value=now;
+        b.u.run.value=i===si&&run?clamp((c-.02)/.62):0;b.u.fl.value=i===si&&run?ease((c-.04)/.14)*(1-ease((c-cr-.02)/.22)):i===si+1&&run?ease((c-.78)/.12)*(1-ease((c-.92)/.08))*.8:0;
+        b.rg.forEach(m=>m.visible=b.u.run.value>.001);b.g.rotation.y=0;b.g.visible=d>-9.5&&(z>900?i===0:d<GAP*1.75)})}
+    {const f0=(cam.aspect<1?66:50)+fly*(cam.aspect<1?14:20);if(Math.abs(cam.fov-f0)>.01){cam.fov=f0;cam.updateProjectionMatrix()}if(fly>.001&&lv>0)cam.rotateZ(Math.sin(fly*1.5708)*.055*(Math.floor((stop(0)-z)/GAP)%2?1:-1))}
     // 블랙홀로 다가가 지평선을 넘는다
     const ba=ease((t-4.35)/.45)*(1-ease((t-6.2)/.32));bhR=0;R.clear();
     if(inW&&wq>.07)world(wq,spin,h);else if(ba<.999||t>6.2){R.render(S,cam);if(pfo)pfDraw(t,hp);if(inW)world(wq,spin,h)}

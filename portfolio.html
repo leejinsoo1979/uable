@@ -31,7 +31,7 @@ nav{display:flex;gap:28px;font-size:15px;letter-spacing:.06em}
 nav button{line-height:44px;opacity:.6;transition:opacity .3s}
 nav button:hover{opacity:1}nav button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:7px}
 .side{display:grid;justify-items:end;gap:6px}
-.logo{width:78px;height:79px;display:block}.logo img{width:100%;display:block}
+.logo{width:190px;height:44px;display:flex;align-items:center}.logo picture{display:block;width:100%;line-height:0}.logo img{width:100%;height:auto;display:block}
 .side button{font-size:14px;line-height:44px;letter-spacing:.05em;color:#c3cbd6}.side button:hover{color:#fff}
 #name{position:fixed;z-index:3;left:5%;bottom:max(30px,4.4vh);pointer-events:none;transition:opacity .35s}
 #name b,.cap h1{display:block;margin:0;font-weight:300;font-size:clamp(38px,min(5vw,9vh),84px);line-height:1.05;letter-spacing:-.01em}
@@ -55,14 +55,14 @@ body::after{content:'';position:fixed;z-index:2;inset:auto 0 0;height:min(34vh,3
 #ls button:hover,#ls button:focus-visible{opacity:1;transform:translateX(12px)}#ls small{font-size:14px;letter-spacing:.02em;color:#c3cbd6}
 .no #gl,.no #hint,.no #name,.no nav,.no #lb{display:none}.no{overflow:auto}
 #fb{display:none}.no #fb{display:block;padding:130px 5% 60px}#fb section{margin:0 0 90px}#fb h2{font-weight:300;font-size:clamp(34px,5vw,64px);line-height:1.1;margin:0}#fb p{margin:8px 0 18px}#fb div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}#fb img{width:100%;display:block}
-@media(max-width:700px){nav{gap:15px;font-size:14px}.logo{width:62px;height:63px}#name span,.cap p{font-size:16px}#hint{left:5%;right:5%;text-align:left;bottom:22px;font-size:14px}#name{bottom:64px}.cap{flex-direction:column;align-items:flex-start;gap:4px;padding-bottom:18px}.ctl{justify-items:start;width:100%}.case #hint{bottom:auto;top:108px;padding:0 5%}#ls{justify-content:flex-start}#ls button{line-height:1.5}#ls small{display:none}}
+@media(max-width:700px){nav{gap:15px;font-size:14px}.logo{width:36px;height:44px}#name span,.cap p{font-size:16px}#hint{left:5%;right:5%;text-align:left;bottom:22px;font-size:14px}#name{bottom:64px}.cap{flex-direction:column;align-items:flex-start;gap:4px;padding-bottom:18px}.ctl{justify-items:start;width:100%}.case #hint{bottom:auto;top:108px;padding:0 5%}#ls{justify-content:flex-start}#ls button{line-height:1.5}#ls small{display:none}}
 </style>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
 <header class="top">
   <nav aria-label="분야"><button type="button" data-k="" aria-pressed="true">All</button><button type="button" data-k="digital" aria-pressed="false">Digital</button><button type="button" data-k="space" aria-pressed="false">Space</button></nav>
-  <div class="side"><a class="logo" href="/" aria-label="U:ABLE 홈페이지"><img src="img/logo-w.png" alt="U:ABLE"></a><button type="button" id="lb" aria-expanded="false">List</button></div>
+  <div class="side"><a class="logo" href="/" aria-label="U:ABLE 홈페이지"><picture><source media="(max-width:700px)" srcset="img/uable-cube-w.svg"><img src="img/uable-w.svg" alt="U:ABLE"></picture></a><button type="button" id="lb" aria-expanded="false">List</button></div>
 </header>
 <button type="button" id="x">Close</button>
 <ol id="ls"></ol>
