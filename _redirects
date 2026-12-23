@@ -1,6 +1,10 @@
 # 예전 홈페이지의 하위 페이지는 기존 주소로 이어 준다
-/portfolio https://uable.vercel.app/portfolio 302
-/portfolio/* https://uable.vercel.app/portfolio/:splat 302
+/portfolio/3d-product-configurator https://uable.vercel.app/portfolio/3d-product-configurator 302
+/portfolio/interactive-space-tour https://uable.vercel.app/portfolio/interactive-space-tour 302
+/portfolio/ar-furniture-app https://uable.vercel.app/portfolio/ar-furniture-app 302
+/portfolio/3d-data-visualization https://uable.vercel.app/portfolio/3d-data-visualization 302
+/portfolio/webxr-vr-gallery https://uable.vercel.app/portfolio/webxr-vr-gallery 302
+/portfolio/ar-education-content https://uable.vercel.app/portfolio/ar-education-content 302
 /webgl https://uable.vercel.app/webgl 302
 /webgl/* https://uable.vercel.app/webgl/:splat 302
 /webgl-gallery/* https://uable.vercel.app/webgl-gallery/:splat 302

@@ -10,6 +10,9 @@
 <meta property="og:url" content="https://uable.co.kr/">
 <meta property="og:image" content="https://uable.co.kr/img/og.jpg">
 <link rel="icon" type="image/png" href="img/icon.png">
+<meta property="og:url" content="https://uable.co.kr/">
+<meta property="og:image" content="https://uable.co.kr/img/og.jpg">
+<link rel="icon" type="image/png" href="img/icon.png">
 <link rel="canonical" href="https://uable.co.kr/">
 <meta name="google-site-verification" content="ZCH8fsrJ7tFRjaU10ACWwONt1JWELsc3751Pmsv8V-c">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,7 +24,7 @@ body{margin:0;background:#030405;color:#f3f5f7;font:300 17px/1.7 Poppins,'Noto S
 a{color:inherit;text-underline-offset:6px}
 a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+@media(max-width:700px){.top nav{gap:clamp(8px,3vw,12px)!important;font-size:13px!important;letter-spacing:.01em!important}}</style>
 </head>
 <body>
 <style>
@@ -82,7 +85,7 @@ body.grab{cursor:grab}body.hold{cursor:grabbing;user-select:none;-webkit-user-se
 </style>
 <canvas id="gl" aria-hidden="true"></canvas>
 <header class="top">
-  <nav><a href="#story">Story</a><a href="#work">Work</a><a href="#company">Company</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#story">Story</a><a href="#work">Work</a><a href="portfolio.html" target="_blank" id="pfl">Portfolio</a><a href="#company">Company</a><a href="#contact">Contact</a></nav>
   <a class="logo" href="#top" aria-label="U:ABLE 처음으로"><img src="img/logo-w.png" alt="U:ABLE"></a>
 </header>
 <button id="snd" type="button" aria-pressed="false">Sound off</button>
@@ -617,6 +620,7 @@ try{
   works.forEach((w,i)=>w.style.background=`linear-gradient(transparent 40%,#050605),url(img/${main[i]}.jpg) center/cover`);
 }
 }
+if(self!==top)document.getElementById('pfl').removeAttribute('target');
 </script>
 </body>
 </html>
