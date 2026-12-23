@@ -151,7 +151,7 @@ try{
   // 큰 화면의 자리: 사진은 가득, 서비스 화면은 글자와 겹치지 않게
   const target=m=>{const a=W/H;if(a<1){const w=W*(m.c?.94:1),h=m.c?w/m.r:Math.min(W*1.12,H*.5);return[(W-w)/2,H*.43-h/2,w,h]}if(!m.c)return[0,0,W,H];const h=Math.min(H*.6,W*.72/m.r),w=h*m.r;return[(W-w)/2,H*.42-h/2,w,h]};
   const setR=(i,r)=>su['r'+i].value.set(r[0]*D,(H-r[1]-r[3])*D,r[2]*D,r[3]*D);
-  const cache=new Map(),tex=n=>{if(!cache.has(n)){cache.set(n,load('p/'+n+'.jpg').catch(()=>black));if(cache.size>26){const k=cache.keys().next().value;if(!live.has(k)){cache.get(k).then(t=>t!==black&&t.dispose());cache.delete(k)}}}return cache.get(n)},live=new Set();
+  const cache=new Map(),tex=n=>{if(!cache.has(n)){cache.set(n,load('p/'+n+'.jpg?2').catch(()=>black));if(cache.size>26){const k=cache.keys().next().value;if(!live.has(k)){cache.get(k).then(t=>t!==black&&t.dispose());cache.delete(k)}}}return cache.get(n)},live=new Set();
   const vids={},vid=n=>vids[n]||(vids[n]=(()=>{const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.preload='auto';v.src='vid/'+n+'.mp4';const t=new THREE.VideoTexture(v);t.flipY=false;t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;return{v,t}})());
   const slots=[null,null];
   // 큰 사진이 도착하기 전에는 벽의 작은 그림을 잘라 쓴다
@@ -240,7 +240,7 @@ try{
       su.pr.value=pr*D;su.pn.value=Math.hypot(W,H)*1.05*D;su.g.value.set((far&&touch?W/2:gx)*D,(H-(far&&touch?H*.42:gy))*D);R.render(SS,cam)}
     quiet()};
   addEventListener('resize',size);size();$('#name').style.opacity=0;$('#hint').style.opacity=0;
-  load(small?'p/atlas-s.jpg':'p/atlas-s.jpg').then(t=>{wu.t.value=t;wu.ld.value=1;requestAnimationFrame(tick);if(location.hash.length>1)setTimeout(byHash,calm?0:700);if(!small)return load('p/atlas.jpg').then(b=>{wu.t.value=b;t.dispose()})}).catch(e=>{console.error(e);fallback()});
+  load(small?'p/atlas-s.jpg?2':'p/atlas-s.jpg?2').then(t=>{wu.t.value=t;wu.ld.value=1;requestAnimationFrame(tick);if(location.hash.length>1)setTimeout(byHash,calm?0:700);if(!small)return load('p/atlas.jpg?2').then(b=>{wu.t.value=b;t.dispose()})}).catch(e=>{console.error(e);fallback()});
   window.__pf={R,get s(){return{mode,opn,cz,ox,oy,hov,pr,cur}},open:(id,mi=0)=>open(PR.find(p=>p.id===id),mi),step,close,set(x,y){px=x;py=y;touch=false},skip(){wu.inn.value=2}};
 }catch(e){console.error(e);fallback()}
 }
