@@ -166,10 +166,10 @@ ceil.position.set(1.3,HT+.04,(FZ+z0)/2);
 /* 빛 */
 const rm=ss(3,3.8,p);if(!hTouch&&p>3&&!still){const nh=mix(15.6,20.4,ss(3.5,5.3,p));if(Math.abs(nh-hour)>.004){hour=nh;showT()}}
 const{e:se,k:sk}=sunC(hour),n1=1-ss(.02,.3,se),lo=1-ss(.1,.75,se);
-key.intensity=mix(2.1,1.9,u)*(1-rm);key.position.set(-3.4,mix(5.4,8.5,u),4.4);key.angle=mix(.5,.62,u);key.distance=mix(22,30,u);key.castShadow=rm<.98;rim.intensity=.55*(1-rm)*(1-u*.7);
+key.intensity=mix(2.1,1.9,u)*(1-rm);key.position.set(-3.4,mix(5.4,8.5,u),4.4);key.angle=mix(.5,.62,u);key.distance=mix(22,30,u);key.shadow.autoUpdate=rm<.98;sun.shadow.autoUpdate=rm>.02;rim.intensity=.55*(1-rm)*(1-u*.7);
 const ry=clamp((hour-6)/13);sun.position.set(-9*Math.cos(se*.95),Math.max(1.2,9.5*Math.sin(se*.95)),mix(6.4,-3,ry)+1.9);sun.target.position.set(0,.4,1.9);sun.color.setRGB(1,mix(.95,.6,lo),mix(.88,.3,lo));sun.intensity=rm*2.3*ss(0,.16,se);
 hemi.intensity=rm*mix(.5,.06,n1)*mix(1,.7,cl);hemi.color.setRGB(mix(.92,.45,n1),mix(.95,.55,n1),mix(1,.9,n1));bounce.intensity=rm*cl*sk*(1-n1)*.7;
-lp.intensity=rm*fu*n1*1.55;halo.material.opacity=n1*fu*.8;lampM.color.setRGB(mix(.62,1,n1),mix(.6,.86,n1),mix(.56,.62,n1));
+lp.intensity=rm*fu*n1*1.55;lp.shadow.autoUpdate=lp.intensity>.01;halo.material.opacity=n1*fu*.8;lampM.color.setRGB(mix(.62,1,n1),mix(.6,.86,n1),mix(.56,.62,n1));
 wallM.envMapIntensity=mix(.25,.04,n1);floor.material.envMapIntensity=mix(.35,.08,n1);mat.envMapIntensity=mix(.42,mix(.36,.1,n1),rm);ground.material.envMapIntensity=.35*(1-rm*.8);
 sky.visible=cl>.02;sky.material.color.setRGB(mix(.012,mix(.62,.98,lo),1-n1),mix(.02,mix(.76,.66,lo),1-n1),mix(.05,mix(.92,.42,lo),1-n1)).multiplyScalar(cl);
 R.toneMappingExposure=mix(1,1.02,rm);
@@ -190,5 +190,8 @@ secs.forEach((e,i)=>{const[r0,r1,r2]=rng[i],o=ss(r0-.25,r0,p)*(1-ss(r1,r2,p));e.
 let vis=true;new IntersectionObserver(r=>{vis=r[0].isIntersecting;dirty=9}).observe($('#stage'));
 const tick=()=>{requestAnimationFrame(tick);if(!vis||document.hidden)return;tp=pos();const o=p;p=still?tp:mix(p,tp,.13);if(Math.abs(p-tp)<.0004)p=tp;if(p!==o)dirty=Math.max(dirty,3);if(sig===''||Math.abs(cur.w-cfg.w)+Math.abs(cur.h-cfg.h)>0)dirty=Math.max(dirty,2);if(dirty>0){dirty--;frame()}};
 addEventListener('resize',size);if(document.fonts)document.fonts.ready.then(()=>{drawn=false;dirty=9});
-size();p=pos();window.__so={set:v=>{p=v;frame();frame()},cfg,hour:h=>{hour=h;hTouch=true;showT()},frame};tick();
+size();
+/* 장면마다 쓰는 셰이더를 처음에 한 번 준비해 둔다 */
+sun.shadow.needsUpdate=lp.shadow.needsUpdate=true;{const h=hour;hTouch=true;for(const[v,t]of[[2,9],[3.4,15],[4.5,18.5],[5.3,20.5]]){p=v;hour=t;frame()}hour=h;hTouch=false;showT()}
+p=pos();window.__so={set:v=>{p=v;frame();frame()},cfg,hour:h=>{hour=h;hTouch=true;showT()},frame};tick();
 })();
