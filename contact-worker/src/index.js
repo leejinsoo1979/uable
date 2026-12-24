@@ -1,5 +1,5 @@
 const TO = 'admin@uable.co.kr';
-const FROM = { email: 'contact@uable.co.kr', name: 'U:ABLE 홈페이지' };
+const FROM = { email: 'contact@web.uable.co.kr', name: 'U:ABLE 홈페이지' };
 const ORIGINS = ['https://uable.co.kr', 'https://www.uable.co.kr', 'https://next.uable.pages.dev'];
 
 const line = (v, n) => String(v ?? '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, n);

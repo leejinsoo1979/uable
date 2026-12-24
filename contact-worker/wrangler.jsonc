@@ -14,7 +14,7 @@
     {
       "name": "EMAIL",
       "destination_address": "admin@uable.co.kr",
-      "allowed_sender_addresses": ["contact@uable.co.kr"]
+      "allowed_sender_addresses": ["contact@web.uable.co.kr"]
     }
   ],
   "ratelimits": [
