@@ -8,3 +8,7 @@
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 /p/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/demo/*/a/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/demo/*/assets/*
+  Cache-Control: public, max-age=31536000, immutable
