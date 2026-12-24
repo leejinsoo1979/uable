@@ -6,8 +6,7 @@
   "workers_dev": false,
   "preview_urls": false,
   "routes": [
-    { "pattern": "uable.co.kr/api/contact", "zone_name": "uable.co.kr" },
-    { "pattern": "www.uable.co.kr/api/contact", "zone_name": "uable.co.kr" }
+    { "pattern": "uable.co.kr/api/contact", "zone_name": "uable.co.kr" }
   ],
   // 받는 주소와 보내는 주소를 고정해 다른 곳으로는 보낼 수 없다
   "send_email": [
