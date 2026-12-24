@@ -64,8 +64,6 @@ body.grab{cursor:grab}body.hold{cursor:grabbing;user-select:none;-webkit-user-se
 .hist h2,.idn h2{margin:0;font-weight:300;font-size:clamp(40px,6vw,92px);line-height:1.05;letter-spacing:-.01em}
 .hist p,.idn p{margin:18px 0 0;font-size:clamp(17px,1.4vw,21px);line-height:1.7}
 @media(max-aspect-ratio:5/4){.hist,.idn{align-items:flex-end;padding-bottom:84px}.hist div,.idn div{max-width:560px}}
-#snd{position:fixed;z-index:3;right:calc(5% + 218px);top:30px;padding:0;border:0;background:none;color:#c3cbd6;font:inherit;font-size:14px;line-height:44px;letter-spacing:.05em;cursor:pointer}
-#snd:hover{color:#fff}
 #read{position:fixed;z-index:2;right:5%;bottom:60px;margin:0;text-align:right;font-size:15px;line-height:1.6;letter-spacing:.04em;color:#c3cbd6;font-variant-numeric:tabular-nums;pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #idx::before{content:'';position:absolute;z-index:-1;inset:-40px -10vw -60px -90px;background:radial-gradient(closest-side,#030405e0,#03040500)}
@@ -77,7 +75,7 @@ body.grab{cursor:grab}body.hold{cursor:grabbing;user-select:none;-webkit-user-se
 #idx button{all:unset;cursor:pointer;font-size:14px;line-height:30px;letter-spacing:.05em;opacity:.8}
 #idx button[aria-current=true]{opacity:1;text-decoration:underline;text-underline-offset:6px}
 #idx button:focus-visible{outline:2px solid #fff}
-@media(max-width:700px){.top nav{gap:14px;font-size:14px}#snd{top:78px;right:5%}.logo{width:36px;height:44px}#idx{display:none}.work{padding-bottom:64px}#read{right:auto;left:5%;bottom:44px;text-align:left}}
+@media(max-width:700px){.top nav{gap:14px;font-size:14px}.logo{width:36px;height:44px}#idx{display:none}.work{padding-bottom:64px}#read{right:auto;left:5%;bottom:44px;text-align:left}}
 @media(min-aspect-ratio:5/4){.work{padding-bottom:max(26px,3.6vh);background:linear-gradient(transparent 66%,#050605e8 84%)}.work h2{font-size:clamp(38px,min(5vw,9vh),84px)}.work p{margin-top:6px}.work a{margin-top:2px}#idx{bottom:max(26px,3.6vh)}#idx button{line-height:min(30px,3.5vh)}}
 </style>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -85,7 +83,6 @@ body.grab{cursor:grab}body.hold{cursor:grabbing;user-select:none;-webkit-user-se
   <nav><a href="#story">Story</a><a href="#work">Work</a><a href="portfolio.html" target="_blank" id="pfl">Portfolio</a><a href="#company">Company</a><a href="#contact">Contact</a></nav>
   <a class="logo" href="#top" aria-label="U:ABLE 처음으로"><picture><source media="(max-width:700px)" srcset="img/uable-cube-w.svg"><img src="img/uable-w.svg" alt="U:ABLE"></picture></a>
 </header>
-<button id="snd" type="button" aria-pressed="false">Sound off</button>
 <main>
 <h1 class="sr">U:ABLE. Unveil the unseen, Assemble your own, Bring it into your world, Look inside, Experience it first</h1>
 <div id="track">
@@ -675,14 +672,6 @@ let fly=0;{const now=performance.now()/1e3,k=(stop(0)-z)/GAP,si=Math.max(0,Math.
     $('#idx').style.opacity=inside?1:0;$('#idx').style.pointerEvents=inside?'auto':'none';idx.forEach((b,i)=>b.setAttribute('aria-current',i===on));
     const rd=$('#read');rd.textContent=t>W0+2.3&&t<W0+7.9?'드래그해서 둘러보세요':t<-.5||t>END?'':t>1e9?'드래그해서 둘러보세요':t<1.75?`소수 ${count.toLocaleString('ko')}개`:near>=0?`ζ(½ + ${zeros[near].toFixed(6)}i) = 0`:bhR>0&&t<6.35?`r = ${bhR.toFixed(2)} rₛ`:shot>=0&&document.querySelector(`.ph[data-i="${shot}"]`).dataset.m==='wipe'?'드래그해서 비교해 보세요':!used&&shot<0&&obj(t-.2)?'드래그해서 돌려 보세요':'';
   };
-  // 소리: 켰을 때만 난다. 영점마다 그 높이에 비례하는 음이 울린다
-  let AC,mg,dr1,dr2,lz=-1;
-  $('#snd').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Sound on':'Sound off';
-    if(!AC){AC=new(self.AudioContext||self.webkitAudioContext)();mg=AC.createGain();mg.gain.value=0;mg.connect(AC.destination);const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=240;lp.connect(mg);
-      const os=f=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sawtooth';o.frequency.value=f;g.gain.value=.16;o.connect(g);g.connect(lp);o.start();return o};dr1=os(55);dr2=os(55.35);os(82.5)}
-    AC.resume();mg.gain.setTargetAtTime(on?.3:0,AC.currentTime,.5)};
-  const sound=t=>{if(!AC)return;const n=AC.currentTime,fall=bhR>0?clamp((t-4.6)/1.7):0;dr1.frequency.setTargetAtTime(55-27*fall,n,.3);dr2.frequency.setTargetAtTime(55.35-26*fall,n,.3);
-    if(near>=0&&near!==lz){lz=near;const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=zeros[near]*12;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.35,n+.02);g.gain.exponentialRampToValueAtTime(.001,n+2.6);o.connect(g);g.connect(mg);o.start();o.stop(n+2.7)}if(near<0)lz=-1};
   let auto=!matchMedia('(prefers-reduced-motion:reduce)').matches&&scrollY<4,ay=0,av=0;const a0=performance.now();
   for(const k of['wheel','touchstart','pointerdown','keydown'])addEventListener(k,()=>auto=false,{passive:true});
   const drift=(now,el)=>{if(!auto||document.hidden||performance.now()-a0<7200)return;if(Math.abs(scrollY-ay)>6&&av>0||ay/innerHeight>FIN+IN){auto=false;return}av+=(.4-av)*.02;ay+=av*el*innerHeight;scrollTo({top:ay,behavior:'instant'})};
@@ -690,11 +679,11 @@ let fly=0;{const now=performance.now()/1e3,k=(stop(0)-z)/GAP,si=Math.max(0,Math.
   const tick=now=>{requestAnimationFrame(tick);const goal=Math.min(pos(),FIN),dt=goal-cur,live=!still&&(pos()<FIN+1.3);{const e=HX(cur),f=e-Math.floor(e);if(!hold&&obj(cur)&&(f>.66||f<.12)){const y=Math.round(yaw/6.28319)*6.28319;yaw+=(y-yaw)*.09;pit*=.91;vy*=.8}}if(!hold){yaw+=vy;pit=clamp(pit+vp,-.5,1.1);vy*=.94;vp*=.9;if(Math.abs(vy)>.0003)dirty=true}else vy*=.7;document.body.classList.toggle('grab',can());
     sx+=(mx*(still?0:1)-sx)*.06;sy+=(my*(still?0:1)-sy)*.06;const el=Math.min(.05,(now-last)/1000||0);last=now;drift(now,el);if(live)spin+=el;
     if(!live&&!dirty&&Math.abs(dt)<.0004&&Math.abs(mx-sx)+Math.abs(my-sy)<.002)return;
-    cur=still?goal:cur+dt*.1;dirty=false;playing(cur);draw(cur,spin);ui(cur);sound(cur)};
+    cur=still?goal:cur+dt*.1;dirty=false;playing(cur);draw(cur,spin);ui(cur)};
   addEventListener('scroll',()=>dirty=true,{passive:true});
   tick(0);
 }catch(err){ // 3D를 못 쓰는 기기에서는 화면 사진으로 보여 준다
-  console.error(err);$('#abl').classList.add('all');[...$('#abl').children].forEach(e=>e.classList.add('on'));$('#gl').remove();$('#idx').remove();$('#read').remove();$('#snd').remove();document.querySelectorAll('.ph').forEach(e=>e.remove());$('#track').style.height='auto';$('.top').style.position='absolute';
+  console.error(err);$('#abl').classList.add('all');[...$('#abl').children].forEach(e=>e.classList.add('on'));$('#gl').remove();$('#idx').remove();$('#read').remove();document.querySelectorAll('.ph').forEach(e=>e.remove());$('#track').style.height='auto';$('.top').style.position='absolute';
   document.querySelectorAll('.lay').forEach(e=>Object.assign(e.style,{position:'relative',opacity:1,minHeight:'100vh'}));
   works.forEach((w,i)=>w.style.background=`linear-gradient(transparent 40%,#050605),url(img/${main[i]}.jpg) center/cover`);
 }
