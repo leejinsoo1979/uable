@@ -161,7 +161,7 @@ if(flat>0&&!drawn){draw();drawn=true}
 const pl=ss(2.55,3.15,p),up=ss(3.05,3.85,p),inn=ss(3.95,5,p),cl=ss(4.15,4.45,p);room.visible=pl>0;
 planM.opacity=pl*(1-ss(3.5,3.9,p));plan.forEach((m,i)=>{const o=m.userData,k=clamp(pl*1.8-.8*i/plan.length),l=(o.l+WT)*k+.0001;m.visible=planM.opacity>.01;m.scale.set(o.a?l:.018,o.a?.018:l,1);m.position.set(o.x+(o.a?-(o.l+WT)/2*(1-k):o.s*WT/2),.012,o.z+(o.a?o.s*WT/2:-(o.l+WT)/2*(1-k)))});
 walls.forEach(m=>{const o=m.userData,k=clamp(up*1.7-.7*o.o/walls.length),e=1-Math.pow(1-k,3);m.scale.y=Math.max((o.y1-o.y0)*(o.y0>1?1:e),.001);m.position.y=o.y0>1?mix(o.y0+2.4,o.y0,e):o.y0;m.visible=k>.001;});
-const fu=ss(3.55,3.95,p);fr.forEach(m=>m.visible=fu>.5);floor.material.opacity=ss(3,3.5,p);fur.visible=lamp.visible=cord.visible=fu>.02;fur.scale.setScalar(Math.max(fu,.01));fur.position.set(-.3*(1-fu),0,1.95*(1-fu));lamp.scale.setScalar(Math.max(fu,.01));halo.visible=fu>.02;
+const fu=ss(3.55,3.95,p);fr.forEach(m=>m.visible=fu>.5);floor.material.opacity=ss(3,3.5,p);fur.visible=lamp.visible=cord.visible=fu>.02;fur.scale.setScalar(Math.max(fu,.01));fur.position.set(-.3*(1-fu),0,1.95*(1-fu));{const x=mix(.1,cur.w/2+.55,ss(1.5,1.75,cur.h));lamp.position.x=cord.position.x=lp.position.x=halo.position.x=x}lamp.scale.setScalar(Math.max(fu,.01));halo.visible=fu>.02;
 ceil.position.set(1.3,HT+.04,(FZ+z0)/2);
 /* 빛 */
 const rm=ss(3,3.8,p);if(!hTouch&&p>3&&!still){const nh=mix(15.6,20.4,ss(3.5,5.3,p));if(Math.abs(nh-hour)>.004){hour=nh;showT()}}
