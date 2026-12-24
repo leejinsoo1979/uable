@@ -542,7 +542,31 @@ try{
       if(lid){k=texture2D(t,vec2(.5)+p*vec2(600./3200.,600./2000.)).rgb*(1.-.35*bl*smoothstep(.5,0.,p0.y-yn))*(1.-smoothstep(.2,.55,e));gl_FragColor=vec4(k,1.);return;}
       if(bl>.002)k*=mix(.35,1.,smoothstep(0.,.3,yn-p0.y));
       gl_FragColor=vec4(k*hole*out1,al);}`})));
-  new THREE.TextureLoader().load('img/eye.jpg',x=>{x.anisotropy=8;eu.t.value=x;dirty=true;setTimeout(open,350)});
+  setTimeout(open,350);const eyeLoad=()=>{if(eu.ld)return;eu.ld=1;new THREE.TextureLoader().load('img/eye.jpg',x=>{x.anisotropy=8;eu.t.value=x;dirty=true})};setTimeout(eyeLoad,6000);
+  // 첫 화면: 일식. 빛이 한 점에서 켜져 고리를 두르고, 달이 열리면 그 안이 은하다
+  const qu={o:{value:new THREE.Vector2()},gz:{value:new THREE.Vector2()},as:{value:1},z:{value:1},e:{value:0},tm:{value:0},ig:{value:0},pu:{value:0}},ecS=new THREE.Scene();
+  ecS.add(new THREE.Mesh(quad,new THREE.ShaderMaterial({uniforms:qu,vertexShader:vs,transparent:true,depthTest:false,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,fragmentShader:`varying vec2 u;uniform vec2 o,gz;uniform float as,z,e,tm,ig,pu;
+    float hs(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+    float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x),mix(hs(i+vec2(0.,1.)),hs(i+vec2(1.,1.)),f.x),f.y);}
+    float fb(vec2 p){float a=0.,k=.5;for(int i=0;i<5;i++){a+=k*vn(p);p=p*2.03+7.;k*=.5;}return a;}
+    void main(){vec2 p=((u*2.-1.)-o)*vec2(as,1.)/z-gz;float r=length(p),P=.70+pu,a=atan(p.y,p.x),w=.72/z*.004;
+      vec2 dr=p/max(r,1e-4);float x=max(r-P,0.)/.72,out1=1.-smoothstep(.80,.97,e);
+      // 켜지는 순서: 오른쪽 위 한 점 → 고리를 따라 번짐 → 코로나가 자란다
+      float da=abs(atan(sin(a-.86),cos(a-.86)))/3.14159,run=smoothstep(0.,.16,ig*1.35-.12-da),gro=smoothstep(.35,1.,ig);
+      float ry=fb(dr*3.2+vec2(tm*.012,x*.35-tm*.03))*.62+fb(dr*13.+vec2(x*.8-tm*.045,3.))*.45,lo=.62+.38*cos(a*2.+.5+.12*sin(tm*.11));ry=pow(ry,1.9)*2.6;
+      float co=(exp(-x*3.1/((.45+lo*.9)*mix(.25,1.,gro)))*(.20+ry*lo*1.15)*gro+exp(-x*15.)*.95*run+exp(-x*70.)*1.6*run);
+      vec3 k=mix(vec3(.62,.76,1.),vec3(1.,.96,.90),exp(-x*9.))*co*smoothstep(P-.004,P+.004,r);
+      k+=vec3(1.,.93,.86)*exp(-abs(r-P)*150.)*(.55+.45*vn(dr*9.))*run;
+      float dd=length(p-vec2(cos(.86),sin(.86))*P),gl=smoothstep(0.,.18,ig)*(1.+1.1*exp(-pow((ig-.26)*7.,2.)))*(1.-smoothstep(0.,.45,e))*(.94+.06*sin(tm*1.7));
+      k+=vec3(1.,.97,.92)*(exp(-dd*dd*420.)*2.4+exp(-dd*6.5)*.50+exp(-dd*2.2)*.13)*gl;
+      // 바깥 하늘의 별
+      vec2 g=p*13.,i=floor(g),f=fract(g)-.5;float h=hs(i),st=step(.90,h)*smoothstep(.055*(.4+h),0.,length(f-(vec2(hs(i+3.),hs(i+9.))-.5)*.7));k+=vec3(.75,.85,1.)*st*.55*gro*(1.-exp(-x*4.))*step(P,r)*(1.-smoothstep(.1,.5,e));
+      k=(1.-exp(-k*1.55))*out1;
+      float fo=1.-smoothstep(.80,.97,e),al=smoothstep(P-.006,P+.006,r)*fo;al=max(al,smoothstep(P-.26,P,r)*.85*fo);
+      k+=(hs(gl_FragCoord.xy)-.5)/255.;gl_FragColor=vec4(max(k,0.),al);}`})));
+  let cgx=0,cgy=0,cig=0;const eclAt=(e,a)=>{const n=performance.now()/1e3,b=n-T0,c=1-ease((e-.1)/.6),z=(shift?.66:.84*a)*Math.exp(2.3*Math.pow(clamp((e-.2)/.8),1.8)),ox=(shift?.4:0)*c,oy=(shift?0:.26)*c,f=1-ease(e/.3);
+    cgx+=(mx*.030*f-cgx)*.08;cgy+=(-my*.022*f-cgy)*.08;qu.gz.value.set(cgx,cgy);qu.ig.value=still0?1:clamp((b-.45)/2.9);cig=still0?1:ease((b-1.9)/1.7);qu.pu.value=still0?0:.006*Math.sin(n*.6);
+    qu.o.value.set(ox+sx*.012,oy-sy*.012);qu.as.value=a;qu.z.value=z;qu.e.value=e;qu.tm.value=still0?0:n;return[ox+cgx*z/a,oy+cgy*z]};
   // 은하의 가스와 핵: 별(소수)과 같은 나선을 따라 깔린다. 숨은 규칙이 드러나면 걷힌다
   const gal=new THREE.Mesh(new THREE.PlaneGeometry(64,64),new THREE.MeshBasicMaterial({transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,fog:false,side:THREE.DoubleSide}));
   gal.geometry.rotateX(Math.PI/2);{const uv=gal.geometry.attributes.uv,ps=gal.geometry.attributes.position;for(let i=0;i<4;i++)uv.setXY(i,ps.getX(i)/64+.5,.5-ps.getZ(i)/64)}
@@ -586,10 +610,10 @@ try{
     // 눈: 동공 안에 은하가 있고, 스크롤하면 동공이 열리며 홍채의 결이 별이 된다
     un.sp.value=1-ease((t-.1)/.8);let glow0=1.15;
     const e=clamp((t+IN)/IN);
-    if(e<1&&eu.t.value){const a=innerWidth/innerHeight,k=Math.pow(8,1-ease((e-.12)/.8)),c=1-ease((e-.1)/.6);cam.position.sub(look);{const L=cam.position.length()*k,j=ease((k-1)/5);cam.position.normalize().lerp(V(0,.93,.37),j).normalize().multiplyScalar(L).add(look);look.y=mix(look.y,0,j);cam.position.y-=0}
+    if(e<1){const a=innerWidth/innerHeight,k=Math.pow(3.1,1-ease((e-.12)/.8)),c=1-ease((e-.1)/.6);cam.position.sub(look);{const L=cam.position.length()*k,j=ease((k-1)/5);cam.position.normalize().lerp(V(0,.93,.37),j).normalize().multiplyScalar(L).add(look);look.y=mix(look.y,0,j);cam.position.y-=0}
       cam.far=2000;un.uS.value=Math.min(MAX,S0*k*1.3);un.al.value*=mix(0,.8,ease((e-.2)/.4));glow0=mix(.5,1.15,ease(e/.3));
-      const o2=eyeAt(e,a),dim=x>.9?1-ease((x0-1.05)/.16):1;cam.setViewOffset(2000*a,2000,-o2[0]*1000*a,o2[1]*1000,2000*a,2000);un.px.value*=mix(1,k*.55,ease((k-1)/3));
-      un.al.value=Math.max(un.al.value,.55*ign*(back?ease((x-.2)/.14):1))*dim;glow0=Math.max(glow0,1.2)*ign*dim}
+      const o2=eclAt(e,a),dim=x>.9?1-ease((x0-1.05)/.16):1;cam.setViewOffset(2000*a,2000,-o2[0]*1000*a,o2[1]*1000,2000*a,2000);un.px.value*=mix(1,k*.55,ease((k-1)/3));
+      un.al.value=Math.max(un.al.value,.55*cig*(back?ease((x-.2)/.14):1))*dim;glow0=Math.max(glow0,1.2)*cig*dim}
     else if(cam.view){cam.far=far0;cam.aspect=innerWidth/innerHeight;cam.view=null;cam.updateProjectionMatrix()}
     gal.material.opacity=Math.min(1,glow0*(1-ease((t-.05)/1.3))*(back?ease((x-.2)/.14):1));gal.visible=galOn&&t<1.4&&gal.material.opacity>.004;gal.rotation.y=-un.rot.value;gal.material.color.setScalar(glow0);
     const pfo=!back&&act<2&&pfOn(t,hp);if(pfo){if(fine)fine.visible=fine.visible&&ease((hp-2.79)/.38)>.9;dust.visible=dust.visible&&t<HS-.4;}else if(!back&&act<2&&t>HS-.7&&hp<3.3){if(fine)fine.visible=fine.visible&&hp>2.95;dust.visible=true}
@@ -610,7 +634,7 @@ let fly=0;{const now=performance.now()/1e3,k=(stop(0)-z)/GAP,si=Math.max(0,Math.
     // 블랙홀로 다가가 지평선을 넘는다
     const ba=ease((t-4.35)/.45)*(1-ease((t-6.2)/.32));bhR=0;R.clear();
     if(inW&&wq>.07)world(wq,spin,h);else if(ba<.999||t>6.2){R.render(S,cam);if(pfo)pfDraw(t,hp);if(inW)world(wq,spin,h)}
-    if(e<1&&eu.t.value)R.render(eS,oc);
+    if(e<1)R.render(ecS,oc);
     if(ba>0){const f=clamp((t-4.4)/1.95),d=mix(25,2.1,1-Math.pow(1-f,1.7)),y=mix(.17,.05,f),n=mix(-.5,.35,f)+sx*.12+yaw*.7;bhR=d;
       const C=new THREE.PerspectiveCamera();C.position.set(Math.sin(n)*d,d*clamp(y+pit*.6-sy*.05,.03,.7),Math.cos(n)*d);C.up.set(Math.sin(.16),Math.cos(.16),0);C.lookAt(shift?0:0,0,0);C.updateMatrixWorld();
       bu.ro.value.copy(C.position);bu.cm.value.setFromMatrix4(C.matrixWorld);bu.as.value=cam.aspect;bu.fv.value=mix(.47,.85,f*f)*(shift?1:1.7);bu.tm.value=spin*1.4+t*2;cu.a.value=ba;
