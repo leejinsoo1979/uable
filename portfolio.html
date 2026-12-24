@@ -30,6 +30,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:4px}
 nav{display:flex;gap:28px;font-size:15px;letter-spacing:.06em}
 nav button{line-height:44px;opacity:.6;transition:opacity .3s}
 nav button:hover{opacity:1}nav button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:7px}
+.mn a{text-decoration:none;line-height:44px}.mn a:hover,.mn a[aria-current]{text-decoration:underline;text-underline-offset:7px}.ft{margin-top:6px}
 .side{display:grid;justify-items:end;gap:6px}
 .logo{width:190px;height:44px;display:flex;align-items:center}.logo picture{display:block;width:100%;line-height:0}.logo img{width:100%;height:auto;display:block}
 .side button{font-size:14px;line-height:44px;letter-spacing:.05em;color:#c3cbd6}.side button:hover{color:#fff}
@@ -47,21 +48,22 @@ body::after{content:'';position:fixed;z-index:2;inset:auto 0 0;height:min(34vh,3
 .ctl{flex:none;display:grid;justify-items:end;gap:4px;font-size:15px;letter-spacing:.04em}
 .ctl div{display:flex;gap:22px;align-items:center}.ctl button{line-height:44px;opacity:.72}.ctl button:hover,.ctl [aria-pressed=true]{opacity:1}.ctl [aria-pressed=true]{text-decoration:underline;text-underline-offset:7px}
 #n{font-variant-numeric:tabular-nums;color:#c3cbd6}
-#x{position:fixed;z-index:4;left:5%;top:30px;font-size:15px;line-height:44px;letter-spacing:.06em;opacity:0;visibility:hidden;transition:opacity .4s}
-.case #x{opacity:1;visibility:visible}.case nav,.case #lb{visibility:hidden}
-#ls{position:fixed;z-index:3;inset:0;margin:0;padding:110px 5% 30px;list-style:none;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,#030405f2,#030405b8 45%,#03040500 80%);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;pointer-events:none;overflow-y:auto}
+#x{position:fixed;z-index:4;left:5%;top:80px;font-size:15px;line-height:44px;letter-spacing:.06em;opacity:0;visibility:hidden;transition:opacity .4s}
+.case #x{opacity:1;visibility:visible}.case .ft,.case #lb{visibility:hidden}
+#ls{position:fixed;z-index:3;inset:0;margin:0;padding:150px 5% 30px;list-style:none;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,#030405f2,#030405b8 45%,#03040500 80%);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;pointer-events:none;overflow-y:auto}
 .list #ls{opacity:1;visibility:visible;pointer-events:auto}
 #ls button{display:flex;align-items:baseline;gap:18px;font-size:clamp(22px,min(3.4vw,4.7vh),46px);line-height:1.24;letter-spacing:-.005em;opacity:.55;transition:opacity .25s,transform .35s}
 #ls button:hover,#ls button:focus-visible{opacity:1;transform:translateX(12px)}#ls small{font-size:14px;letter-spacing:.02em;color:#c3cbd6}
-.no #gl,.no #hint,.no #name,.no nav,.no #lb{display:none}.no{overflow:auto}
-#fb{display:none}.no #fb{display:block;padding:130px 5% 60px}#fb section{margin:0 0 90px}#fb h2{font-weight:300;font-size:clamp(34px,5vw,64px);line-height:1.1;margin:0}#fb p{margin:8px 0 18px}#fb div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}#fb img{width:100%;display:block}
-@media(max-width:700px){nav{gap:15px;font-size:14px}.logo{width:36px;height:44px}#name span,.cap p{font-size:16px}#hint{left:5%;right:5%;text-align:left;bottom:22px;font-size:14px}#name{bottom:64px}.cap{flex-direction:column;align-items:flex-start;gap:4px;padding-bottom:18px}.ctl{justify-items:start;width:100%}.case #hint{bottom:auto;top:108px;padding:0 5%}#ls{justify-content:flex-start}#ls button{line-height:1.5}#ls small{display:none}}
+.no #gl,.no #hint,.no #name,.no .ft,.no #lb{display:none}.no{overflow:auto}
+#fb{display:none}.no #fb{display:block;padding:150px 5% 60px}#fb section{margin:0 0 90px}#fb h2{font-weight:300;font-size:clamp(34px,5vw,64px);line-height:1.1;margin:0}#fb p{margin:8px 0 18px}#fb div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}#fb img{width:100%;display:block}
+@media(max-width:700px){nav{gap:18px;font-size:14px}.mn{gap:clamp(7px,2.5vw,13px);font-size:13px;letter-spacing:0}.mn .hm{display:none}.logo{width:36px;height:44px}#name span,.cap p{font-size:16px}#hint{left:5%;right:5%;text-align:left;bottom:22px;font-size:14px}#name{bottom:64px}.cap{flex-direction:column;align-items:flex-start;gap:4px;padding-bottom:18px}.ctl{justify-items:start;width:100%}.case #hint{bottom:auto;top:128px;padding:0 5%}#ls{justify-content:flex-start}#ls button{line-height:1.5}#ls small{display:none}}
 </style>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
 <header class="top">
-  <nav aria-label="분야"><button type="button" data-k="" aria-pressed="true">All</button><button type="button" data-k="digital" aria-pressed="false">Digital</button><button type="button" data-k="space" aria-pressed="false">Space</button></nav>
+  <div class="menu"><nav class="mn" aria-label="메뉴"><a class="hm" href="/">Story</a><a href="/solutions">Solutions</a><a href="/#work">Work</a><a href="/portfolio" aria-current="page">Portfolio</a><a href="/#company">Company</a><a href="/#contact">Contact</a></nav>
+  <nav class="ft" aria-label="분야"><button type="button" data-k="" aria-pressed="true">All</button><button type="button" data-k="digital" aria-pressed="false">Digital</button><button type="button" data-k="space" aria-pressed="false">Space</button></nav></div>
   <div class="side"><a class="logo" href="/" aria-label="U:ABLE 홈페이지"><picture><source media="(max-width:700px)" srcset="img/uable-cube-w.svg"><img src="img/uable-w.svg" alt="U:ABLE"></picture></a><button type="button" id="lb" aria-expanded="false">List</button></div>
 </header>
 <button type="button" id="x">Close</button>
@@ -198,7 +200,7 @@ try{
   addEventListener('keydown',e=>{const k=e.key;if(k==='Escape'){if(mode==='case')close();else if(C.contains('list'))list(false)}else if(mode==='case'&&/^(ArrowRight|ArrowDown|PageDown)$/.test(k)){e.preventDefault();step(1)}else if(mode==='case'&&/^(ArrowLeft|ArrowUp|PageUp)$/.test(k)){e.preventDefault();step(-1)}else if(mode==='wall'&&!C.contains('list')&&k.startsWith('Arrow')){e.preventDefault();wake();const g=glide||[ox,oy];glide=[g[0]+(k==='ArrowLeft'?SX:k==='ArrowRight'?-SX:0),g[1]+(k==='ArrowUp'?-SY:k==='ArrowDown'?SY:0)]}});
   $('#x').onclick=close;$('#nx').onclick=()=>step(1);$('#pv').onclick=()=>step(-1);
   $('#sw').children[0].onclick=()=>{force=1;used=2;$('#hint').style.opacity=0};$('#sw').children[1].onclick=()=>{force=2;showAt=1e12;used=2;$('#hint').style.opacity=0};
-  document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(kind===b.dataset.k)return;kind=b.dataset.k;LA=LB;LB=WL[kind];ft=0;document.querySelectorAll('nav button').forEach(q=>q.setAttribute('aria-pressed',q===b));wake();czT=home()});
+  document.querySelectorAll('.ft button').forEach(b=>b.onclick=()=>{if(kind===b.dataset.k)return;kind=b.dataset.k;LA=LB;LB=WL[kind];ft=0;document.querySelectorAll('.ft button').forEach(q=>q.setAttribute('aria-pressed',q===b));wake();czT=home()});
   const list=v=>{if(v&&kind)document.querySelector('[data-k=""]').click();C.toggle('list',v);$('#lb').setAttribute('aria-expanded',v);$('#lb').textContent=v?'Close':'List';focusP=-1;if(!v)glide=null};let focusP=-1;
   $('#lb').onclick=()=>list(!C.contains('list'));
   $('#ls').querySelectorAll('button').forEach(b=>{const i=+b.dataset.i,see=()=>{focusP=i;goTo(t=>t.pi===i&&t.mi===0);if(glide)glide[0]+=W/H>1?1.5*cz/5.2:0};b.onpointerenter=see;b.onfocus=see;b.onclick=()=>{const p=PR[i];let r=null;for(let k=0;k<N;k++){const t=idx[k];if(t.pi===i&&t.mi===0){const q=box(k);if(q[0]>-80&&q[0]+q[2]<W+80&&q[1]>-40&&q[1]+q[3]<H+40){r=q;oc(k)}}}list(false);open(p,0,r)}});
