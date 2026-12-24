@@ -5,6 +5,15 @@ const ORIGINS = ['https://uable.co.kr', 'https://www.uable.co.kr', 'https://next
 const line = (v, n) => String(v ?? '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, n);
 const body = (v, n) => String(v ?? '').replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]+/g, ' ').trim().slice(0, n);
 
+// 같은 곳에서 1분에 5번까지만 받는다
+const seen = new Map();
+const busy = (ip) => {
+  const now = Date.now(), t = (seen.get(ip) || []).filter((x) => now - x < 60000);
+  if (seen.size > 5000) seen.clear();
+  seen.set(ip, [...t, now]);
+  return t.length >= 5;
+};
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get('origin') || '';
@@ -21,8 +30,7 @@ export default {
     if (req.method !== 'POST') return out(405, { ok: false, error: 'method' });
     if (!ok) return out(403, { ok: false, error: 'origin' });
 
-    const { success } = await env.LIMIT.limit({ key: req.headers.get('cf-connecting-ip') || 'none' });
-    if (!success) return out(429, { ok: false, error: 'limit' });
+    if (busy(req.headers.get('cf-connecting-ip') || 'none')) return out(429, { ok: false, error: 'limit' });
 
     const raw = await req.text();
     if (raw.length > 20000) return out(413, { ok: false, error: 'size' });
