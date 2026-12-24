@@ -21,7 +21,7 @@ body{margin:0;background:#030405;color:#f3f5f7;font:300 17px/1.7 Poppins,'Noto S
 a{color:inherit;text-underline-offset:6px}
 a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:700px){.top nav{gap:clamp(8px,3vw,12px)!important;font-size:13px!important;letter-spacing:.01em!important}}</style>
+@media(max-width:700px){.top nav{gap:clamp(7px,2.5vw,13px)!important;font-size:13px!important;letter-spacing:0!important}.top nav a[href="#story"]{display:none}}</style>
 </head>
 <body>
 <style>
@@ -80,7 +80,7 @@ body.grab{cursor:grab}body.hold{cursor:grabbing;user-select:none;-webkit-user-se
 </style>
 <canvas id="gl" aria-hidden="true"></canvas>
 <header class="top">
-  <nav><a href="#story">Story</a><a href="#work">Work</a><a href="portfolio.html" target="_blank" id="pfl">Portfolio</a><a href="#company">Company</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#story">Story</a><a href="/solutions">Solutions</a><a href="#work">Work</a><a href="portfolio.html" target="_blank" id="pfl">Portfolio</a><a href="#company">Company</a><a href="#contact">Contact</a></nav>
   <a class="logo" href="#top" aria-label="U:ABLE 처음으로"><picture><source media="(max-width:700px)" srcset="img/uable-cube-w.svg"><img src="img/uable-w.svg" alt="U:ABLE"></picture></a>
 </header>
 <main>
@@ -140,7 +140,8 @@ body.grab{cursor:grab}body.hold{cursor:grabbing;user-select:none;-webkit-user-se
 </div>
 </main>
 <script>
-{const f=document.getElementById('ask'),o=f.querySelector('output'),b=f.querySelector('button');
+{const f=document.getElementById('ask'),o=f.querySelector('output'),b=f.querySelector('button'),k=new URLSearchParams(location.search).get('ask');
+if(k)f.message.value=k.slice(0,30)+' 문의\n';
 f.onsubmit=async e=>{e.preventDefault();if(b.disabled)return;b.disabled=true;o.textContent='보내는 중입니다.';
   const d=Object.fromEntries(new FormData(f));d.agree=!!d.agree;
   let ok=false;try{const r=await fetch('https://uable.co.kr/api/contact',{method:'POST',body:JSON.stringify(d),headers:{'content-type':'application/json'},signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined});ok=r.ok}catch(_){}
@@ -167,6 +168,7 @@ $('#idx').innerHTML=works.map(w=>`<button type="button">${w.querySelector('h2').
 const idx=[...$('#idx').children];
 idx.forEach((b,i)=>b.onclick=()=>go(STOP(i)));
 $('a[href="#work"]').onclick=e=>{e.preventDefault();go(STOP(0))};
+if(location.hash==='#work')addEventListener('load',()=>setTimeout(()=>scrollTo({top:(STOP(0)+IN)*innerHeight,behavior:'instant'}),60));
 $('a[href="#story"]').onclick=e=>{e.preventDefault();go(HS+.5)};
 $('.logo').onclick=e=>{e.preventDefault();go(0)};
 

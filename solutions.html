@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>U:ABLE Solutions</title>
+<meta name="description" content="3D 컨피규레이터, 가구 설계와 재단, 공간 시뮬레이션, 가상 인물, AI 직원. U:ABLE이 만든 솔루션을 직접 써 보실 수 있습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="U:ABLE Solutions">
+<meta property="og:description" content="3D 컨피규레이터, 가구 설계와 재단, 공간 시뮬레이션, 가상 인물, AI 직원.">
+<meta property="og:url" content="https://uable.co.kr/solutions">
+<meta property="og:image" content="https://uable.co.kr/img/og2.jpg">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="canonical" href="https://uable.co.kr/solutions">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Noto+Sans+KR:wght@300;400&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#030405;color:#f3f5f7;font:300 17px/1.7 Poppins,'Noto Sans KR',sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit;text-underline-offset:6px}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+.top{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:30px 5% 0}
+.top::before{content:'';position:absolute;z-index:-1;inset:0 0 -40px;background:linear-gradient(#030405e6,#03040500);pointer-events:none}
+.top nav{display:flex;gap:28px;font-size:15px;letter-spacing:.06em}.top nav a{text-decoration:none;line-height:44px}
+.top nav a:hover{text-decoration:underline}.top nav a[aria-current]{text-decoration:underline;text-underline-offset:7px}
+.logo{width:190px;height:44px;flex:none;display:flex;align-items:center}.logo picture{display:block;width:100%;line-height:0}.logo img{width:100%;height:auto}
+
+#stage{height:640vh;position:relative}
+#pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}#gl.hold{cursor:grabbing}
+.st{position:absolute;z-index:2;left:5%;top:50%;width:min(390px,34vw);transform:translateY(-50%);opacity:0;visibility:hidden}
+#pin::after{content:'';position:absolute;z-index:1;inset:0 50% 0 0;background:linear-gradient(90deg,#030405e0,#030405c4 52%,#03040500);pointer-events:none}
+.st h1,.st h2{font-weight:300;font-size:clamp(32px,3.5vw,54px);line-height:1.24;letter-spacing:-.035em}
+.st p{margin-top:18px;font-size:18px;line-height:1.75}
+.st .go{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:16px}
+.ctl{margin-top:30px;display:grid;gap:16px}
+.ctl label,.ctl .r{display:grid;grid-template-columns:52px 1fr 76px;gap:14px;align-items:center;font-size:16px;color:#d5dbe3}
+.ctl output{text-align:right;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#fff var(--v,50%),#59616b var(--v,50%))}
+input[type=range]::-moz-range-track{height:2px;background:#59616b}input[type=range]::-moz-range-progress{height:2px;background:#fff}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-9px;border-radius:50%;background:#fff;border:0}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:0}
+.sw{grid-column:2/4;display:flex;gap:4px;margin-left:-8px}
+.sw button{width:40px;height:40px;padding:7px;border:0;background:none;cursor:pointer;border-radius:50%}
+.sw i{display:block;width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #ffffff40}
+.sw button[aria-pressed=true] i{box-shadow:0 0 0 2px #030405,0 0 0 4px #fff}
+.tg{grid-column:2/4;display:flex;gap:22px}.tg button{padding:0;border:0;background:none;line-height:40px;color:#aab2bd;cursor:pointer}
+.tg button[aria-pressed=true]{color:#fff;text-decoration:underline;text-underline-offset:7px}
+dl{margin:28px 0 0;display:grid;grid-template-columns:auto auto auto;justify-content:start;gap:2px 34px}
+dt{grid-row:1;font-size:15px;color:#c3cbd6}dd{grid-row:2;margin:0;font-size:32px;line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#hint{position:absolute;z-index:2;right:5%;bottom:max(30px,4.4vh);font-size:15px;color:#c3cbd6;transition:opacity .5s;pointer-events:none}
+
+.sec{padding:clamp(90px,15vh,170px) 5%}
+.sec>h2,.end h2{font-weight:300;font-size:clamp(32px,3.9vw,58px);line-height:1.25;letter-spacing:-.035em}
+.sec>p{margin-top:14px;font-size:18px}
+#cmp{position:relative;margin-top:44px;aspect-ratio:1600/900;max-height:82vh;width:100%;overflow:hidden;touch-action:pan-y;cursor:ew-resize;--x:50%}
+#cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+#cmp img+img{clip-path:inset(0 0 0 var(--x))}
+#cmp::after{content:'';position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+#cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#cmp:focus-within{outline:2px solid #fff;outline-offset:4px}
+#cmp span{position:absolute;bottom:18px;font-size:16px;text-shadow:0 0 10px #000,0 0 3px #000;pointer-events:none}#cmp span:nth-of-type(1){left:22px}#cmp span:nth-of-type(2){right:22px}
+
+#use{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 5%;align-content:start;align-items:start;margin-top:52px;min-height:680px}
+#use .it{grid-column:1;border-top:1px solid #3a414a}#use .it:last-child{border-bottom:1px solid #3a414a}
+#use h3{font-weight:300}
+#use h3 button{display:block;width:100%;padding:21px 0;border:0;background:none;text-align:left;font-size:clamp(21px,1.9vw,28px);line-height:1.35;letter-spacing:-.025em;color:#aab2bd;cursor:pointer;transition:color .25s}
+#use h3 button:hover,#use .on h3 button{color:#fff}
+.pn{position:absolute;top:0;right:0;width:63.4%;visibility:hidden;opacity:0;transition:opacity .4s}
+.on .pn{visibility:visible;opacity:1}
+.pn video{display:block;width:100%;aspect-ratio:1328/720;object-fit:cover;background:#0b0d10}
+.pn p{margin-top:24px;font-size:20px;line-height:1.65}
+.pn ul{margin-top:16px;display:flex;flex-wrap:wrap;gap:4px 26px;font-size:16px;color:#d5dbe3}
+.pn .go{margin-top:20px;display:flex;flex-wrap:wrap;gap:6px 26px;font-size:16px}
+
+.end{padding:clamp(90px,16vh,180px) 5% 48px;border-top:1px solid #3a414a;margin:0}
+.btn{display:inline-block;margin-top:34px;padding:14px 38px;border:1px solid #fff;text-decoration:none;font-size:17px}.btn:hover{background:#fff;color:#030405}
+.end footer{margin-top:clamp(80px,14vh,150px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40px;font-size:15px;color:#c3cbd6}
+@media(max-width:760px){
+.top nav{gap:clamp(7px,2.5vw,13px);font-size:13px;letter-spacing:0}.top nav .hm{display:none}.logo{width:36px}
+.st{left:0;right:0;width:auto;top:auto;bottom:0;transform:none;padding:0 5% max(22px,3svh)}
+#pin::after{inset:42% 0 0;background:linear-gradient(#03040500,#030405eb 40%)}
+.st h1,.st h2{font-size:30px}.st p{margin-top:8px;font-size:16px;line-height:1.6}.st .go{margin-top:8px}
+.ctl{margin-top:12px;gap:5px}.ctl label,.ctl .r{gap:12px;grid-template-columns:40px 1fr 68px;font-size:15px}
+dl{margin-top:14px;gap:0 26px}dd{font-size:25px}#hint{display:none}
+#cmp{aspect-ratio:4/3;margin:32px -5.6% 0;width:auto}
+#use{display:block;min-height:0;margin-top:36px}.pn{position:static;width:auto;display:none;padding-bottom:30px}.on .pn{display:block}.pn p{font-size:17px;margin-top:16px}#use h3 button{font-size:22px;padding:17px 0}
+}
+@media(min-width:761px) and (max-height:760px){.st p{margin-top:12px}.ctl{margin-top:18px;gap:8px}.st .go{margin-top:12px}}
+.nogl #stage{height:auto;padding-top:110px}.nogl #pin{position:static;height:auto}.nogl #gl,.nogl #hint,.nogl .ctl,.nogl dl{display:none}.nogl .st{position:static;transform:none;width:auto;opacity:1!important;visibility:visible!important;padding:26px 5%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav><a class="hm" href="/">Story</a><a href="/solutions" aria-current="page">Solutions</a><a href="/#work">Work</a><a href="/portfolio">Portfolio</a><a href="/#company">Company</a><a href="/#contact">Contact</a></nav>
+  <a class="logo" href="/" aria-label="U:ABLE 홈페이지"><picture><source media="(max-width:760px)" srcset="img/uable-cube-w.svg"><img src="img/uable-w.svg" alt="U:ABLE"></picture></a>
+</header>
+<main>
+<div id="stage"><div id="pin">
+  <canvas id="gl" aria-label="크기와 색을 바꿀 수 있는 3D 수납장"></canvas>
+  <section class="st" id="s0">
+    <h1>가구를<br>파는 회사</h1>
+    <p>고객이 크기와 칸과 색을 직접 바꿉니다. 모양은 그 자리에서 달라집니다.</p>
+    <div class="ctl">
+      <label>너비<input type="range" id="w" min="80" max="240" value="200"><output></output></label>
+      <label>높이<input type="range" id="h" min="80" max="220" value="145"><output></output></label>
+      <div class="r"><span>색상</span><div class="sw" id="sw"></div></div>
+      <div class="r"><span>문</span><div class="tg" id="dr"><button type="button" aria-pressed="true">있음</button><button type="button" aria-pressed="false">없음</button></div></div>
+    </div>
+  </section>
+  <section class="st" id="s1">
+    <h2>가구를<br>만드는 회사</h2>
+    <p>설계한 치수가 부품 목록이 되고, 부품은 판재 위에 놓입니다. 지금 보시는 것은 방금 정한 크기로 계산한 결과입니다.</p>
+    <dl><dt>부품</dt><dd id="d0"></dd><dt>판재</dt><dd id="d1"></dd><dt>사용률</dt><dd id="d2"></dd></dl>
+  </section>
+  <section class="st" id="s2">
+    <h2>공간을<br>짓는 회사</h2>
+    <p>평면도에서 벽을 세우고, 가구를 놓고, 문을 지나 그 안으로 들어갑니다.</p>
+    <div class="ctl"><label>시간<input type="range" id="t" min="6" max="22" step=".05" value="9"><output></output></label></div>
+  </section>
+  <p id="hint">드래그해서 돌려 보세요</p>
+</div></div>
+
+<section class="sec">
+  <h2>평택 안과</h2><p>같은 자리의 가상 이미지와 완공 사진</p>
+  <div id="cmp"><img src="p/eye1v.jpg" alt="평택 안과 가상 이미지" loading="lazy"><img src="p/eye1r.jpg" alt="평택 안과 완공 사진" loading="lazy"><span>가상</span><span>완공</span><input type="range" min="0" max="100" value="50" aria-label="가상 이미지와 완공 사진 비교"></div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+  <h2>U:ABLE이 운영하는 솔루션</h2>
+  <div id="use">
+    <div class="it on"><h3><button type="button" aria-expanded="true">3D 컨피규레이터</button></h3><div class="pn"><video data-v="befun" poster="p/v-befun.jpg" muted loop playsinline preload="none"></video><p>고객이 가구를 직접 디자인하고, 가격을 보고, 주문합니다.</p><ul><li>너비, 높이, 깊이</li><li>마감과 색상</li><li>실시간 가격</li><li>내 공간에 배치</li><li>조립 시뮬레이션</li></ul><div class="go"><a href="https://www.befun.co.kr" target="_blank" rel="noopener">Befun</a><a href="https://inshow-sofa.vercel.app" target="_blank" rel="noopener">Inshow Sofa</a><a href="/?ask=3D 컨피규레이터#contact">문의하기</a></div></div></div>
+    <div class="it"><h3><button type="button" aria-expanded="false">가구 설계와 재단</button></h3><div class="pn"><video data-v="mmm" poster="p/v-mmm.jpg" muted loop playsinline preload="none"></video><p>붙박이장을 설계하면 도면과 부품 목록, 판재 배치까지 이어집니다.</p><ul><li>모듈 배치</li><li>2D 도면과 3D</li><li>도어와 재질</li><li>패널 목록</li><li>판재 배치 계산</li><li>CSV 내보내기</li></ul><div class="go"><a href="https://www.mmmcraft.com" target="_blank" rel="noopener">MMMCRAFT</a><a href="/?ask=가구 설계와 재단#contact">문의하기</a></div></div></div>
+    <div class="it"><h3><button type="button" aria-expanded="false">공간 시뮬레이션</button></h3><div class="pn"><video data-v="pf-nrp" poster="p/v-pf-nrp.jpg" muted loop playsinline preload="none"></video><p>평면도에서 시작해 완성된 집 안을 걷습니다. 2023년 경기콘텐츠진흥원 NRP 제작 지원으로 만들었습니다.</p><ul><li>평면도 작성</li><li>가구 배치</li><li>방 안 걷기</li><li>가구 색상 변경</li><li>사진 촬영</li></ul><div class="go"><a href="https://archiplev2.vercel.app" target="_blank" rel="noopener">Archiple Studio</a><a href="/?ask=공간 시뮬레이션#contact">문의하기</a></div></div></div>
+    <div class="it"><h3><button type="button" aria-expanded="false">가상 인물</button></h3><div class="pn"><video data-v="caston" poster="p/v-caston.jpg" muted loop playsinline preload="none"></video><p>화면 속 인물의 얼굴과 시선, 표정을 3D로 만듭니다.</p><ul><li>얼굴 꾸미기</li><li>시선</li><li>입모양과 표정</li><li>3D 파일 내려받기</li></ul><div class="go"><span>CastON</span><a href="/?ask=가상 인물#contact">문의하기</a></div></div></div>
+    <div class="it"><h3><button type="button" aria-expanded="false">AI 직원</button></h3><div class="pn"><video data-v="glowus" poster="p/v-glowus.jpg" muted loop playsinline preload="none"></video><p>역할과 기억을 가진 AI 직원들이 회사처럼 함께 일합니다.</p><ul><li>역할과 기억</li><li>웹과 앱 제작</li><li>디자인과 슬라이드</li><li>리서치</li><li>브라우저 작업</li></ul><div class="go"><a href="https://glowus.app" target="_blank" rel="noopener">GlowUS</a><a href="/?ask=AI 직원#contact">문의하기</a></div></div></div>
+  </div>
+</section>
+
+<section class="end"><h2>어떤 일에 필요한지 알려 주세요.</h2><a class="btn" href="/#contact">문의하기</a>
+<footer><span>(주)유에이블 코퍼레이션<br>서울 강남구 언주로97길 7, 5F</span><span><a href="mailto:admin@uable.co.kr">admin@uable.co.kr</a><br><a href="/privacy">개인정보처리방침</a></span></footer></section>
+</main>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/solutions.js?v=1"></script>
+</body>
+</html>
