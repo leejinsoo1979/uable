@@ -83,7 +83,9 @@ const vo=new IntersectionObserver(r=>r.forEach(({target:v,isIntersecting:i})=>{i
 const dm=document.querySelector('#dm'),drop=()=>dm.querySelectorAll('iframe').forEach(x=>{try{x.contentDocument.querySelectorAll('canvas').forEach(c=>(c.getContext('webgl2')||c.getContext('webgl'))?.getExtension('WEBGL_lose_context')?.loseContext())}catch{}x.src='about:blank';x.remove()}),show=b=>{const so=b.closest('.so'),t=so.querySelector('h2').textContent,f=document.createElement('iframe');document.querySelector('#dmt').innerHTML=t+'<span>'+so.querySelector('.br').textContent+'</span>';dm.querySelector('a').href='/?ask='+encodeURIComponent(t)+'#contact';f.title=t+' 데모';f.src='/demo/'+b.dataset.d+'/';drop();dm.append(f);if(!dm.open)dm.showModal();document.documentElement.style.overflow='hidden';$$('video').forEach(v=>v.pause())};
 dm.addEventListener('close',()=>{if(dm.open)return;drop();document.documentElement.style.overflow='';$$('video').forEach(v=>{const r=v.getBoundingClientRect();if(!still&&v.src&&r.bottom>0&&r.top<innerHeight)v.play().catch(()=>{})})});
 dm.querySelector('button').onclick=()=>dm.close();dm.onclick=e=>{if(e.target===dm)dm.close()};
-$$('.try').forEach(b=>{b.onclick=()=>show(b);b.closest('.win').querySelector('video').onclick=()=>show(b)});
+/* 화면에 들어온 데모의 코드를 미리 받아 둔다 */
+const pre=new IntersectionObserver(r=>r.forEach(({target:b,isIntersecting:i})=>{if(!i||navigator.connection?.saveData)return;pre.unobserve(b);fetch('/demo/'+b.dataset.d+'/').then(r=>r.text()).then(t=>{const m=t.match(/assets\/[\w-]+\.js/);if(m){const l=document.createElement('link');l.rel='prefetch';l.as='script';l.href='/demo/'+b.dataset.d+'/'+m[0];document.head.append(l)}}).catch(()=>{})}));
+$$('.try').forEach(b=>{pre.observe(b);b.onclick=()=>show(b);b.closest('.win').querySelector('video').onclick=()=>show(b)});
 const c=document.querySelector('#cmp'),i=c.querySelector('input'),set=v=>{i.value=v;c.style.setProperty('--x',v+'%')};i.oninput=()=>set(i.value);
 c.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons){const r=c.getBoundingClientRect();set(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)))}})})();
 </script>
