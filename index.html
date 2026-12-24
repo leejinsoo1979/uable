@@ -8,7 +8,7 @@
 <meta property="og:title" content="U:ABLE">
 <meta property="og:description" content="Unseen, made visible.">
 <meta property="og:url" content="https://uable.co.kr/">
-<meta property="og:image" content="https://uable.co.kr/img/og.jpg">
+<meta property="og:image" content="https://uable.co.kr/img/og2.jpg">
 <link rel="icon" type="image/png" href="img/icon.png">
 <link rel="canonical" href="https://uable.co.kr/">
 <meta name="google-site-verification" content="ZCH8fsrJ7tFRjaU10ACWwONt1JWELsc3751Pmsv8V-c">
@@ -542,7 +542,7 @@ try{
       if(lid){k=texture2D(t,vec2(.5)+p*vec2(600./3200.,600./2000.)).rgb*(1.-.35*bl*smoothstep(.5,0.,p0.y-yn))*(1.-smoothstep(.2,.55,e));gl_FragColor=vec4(k,1.);return;}
       if(bl>.002)k*=mix(.35,1.,smoothstep(0.,.3,yn-p0.y));
       gl_FragColor=vec4(k*hole*out1,al);}`})));
-  setTimeout(open,350);const eyeLoad=()=>{if(eu.ld)return;eu.ld=1;new THREE.TextureLoader().load('img/eye.jpg',x=>{x.anisotropy=8;eu.t.value=x;dirty=true})};setTimeout(eyeLoad,6000);
+  setTimeout(open,350);const eyeLoad=()=>{if(eu.ld)return;eu.ld=1;new THREE.TextureLoader().load('img/eye.jpg',x=>{x.anisotropy=8;R.initTexture(x);eu.t.value=x;setTimeout(()=>{R.compile(eS,oc);dirty=true},120)})};setTimeout(eyeLoad,5000);
   // 첫 화면: 일식. 빛이 한 점에서 켜져 고리를 두르고, 달이 열리면 그 안이 은하다
   const qu={o:{value:new THREE.Vector2()},gz:{value:new THREE.Vector2()},as:{value:1},z:{value:1},e:{value:0},tm:{value:0},ig:{value:0},pu:{value:0}},ecS=new THREE.Scene();
   ecS.add(new THREE.Mesh(quad,new THREE.ShaderMaterial({uniforms:qu,vertexShader:vs,transparent:true,depthTest:false,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,fragmentShader:`varying vec2 u;uniform vec2 o,gz;uniform float as,z,e,tm,ig,pu;
